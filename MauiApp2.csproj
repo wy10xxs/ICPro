@@ -1,0 +1,308 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net9.0-android;net9.0-ios;net9.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net9.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MauiApp2</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>MauiApp2</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.mauiapp2</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+	</PropertyGroup>
+
+<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+  <!-- 显式关闭 AOT 和裁剪，避免 XA1030 错误 -->
+  <PublishAot>false</PublishAot>
+  <PublishTrimmed>false</PublishTrimmed>
+  <RunAOTCompilation>false</RunAOTCompilation>
+
+  <!-- 其他推荐设置 -->
+  <UseInterpreter>true</UseInterpreter>
+  <EnableCodeAnalyzer>false</EnableCodeAnalyzer>
+</PropertyGroup>
+
+
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<!--<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" /> -->
+
+		<MauiIcon Include="Resources\Appicon\appicon.svg" ForegroundFile="Resources\Appicon\appicon.svg" ForegroundScale="0.67" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+
+
+		<!-- Images -->
+		<!--  <MauiImage Include="Resources\Images\*" /> -->
+
+
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+			
+		<!-- 所有 Images 目录下的 svg 都当 MauiImage 资源打包 -->
+  		 <MauiImage Include="Resources\Images\**\*.svg" LogicalName="%(Filename)%(Extension)" />
+
+ 		<MauiImage Update="Resources\Images\author_photo.png" Resize="True" BaseSize="300,185" />
+
+  
+
+
+
+
+
+
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+		<AndroidResource Remove="Platforms\Android\Resources\values\themes.xml" />
+                <MauiAsset Include="Resources\Raw\flange.xlsx" />
+		<MauiAsset Include="Resources\Raw\flange1.xlsx">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</MauiAsset>
+
+		<MauiAsset Include="Resources\Raw\pipedata.xlsx">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</MauiAsset>
+		<MauiAsset Include="Resources\Raw\gbflange.xlsx" />
+
+		<!-- 所有 Raw 目录下的 svg 也都打包为 MauiAsset -->
+ 		 <MauiAsset Include="Resources\Raw\**\*.svg" LogicalName="%(Filename)%(Extension)" />
+
+		
+
+
+
+
+
+
+	</ItemGroup>
+
+
+
+	<ItemGroup>
+	  <AndroidResource Remove="Resources\Raw\wc\**" />
+	  <Compile Remove="Resources\Raw\wc\**" />
+	  <EmbeddedResource Remove="Resources\Raw\wc\**" />
+	  <MauiAsset Remove="Resources\Raw\wc\**" />
+	  <MauiCss Remove="Resources\Raw\wc\**" />
+	  <MauiXaml Remove="Resources\Raw\wc\**" />
+	  <None Remove="Resources\Raw\wc\**" />
+	</ItemGroup>
+
+
+
+
+
+
+
+	<ItemGroup>
+	  <None Remove="Platforms\Android\lib\arm64-v8a\libCoolProp.so" />
+	  <None Remove="Resources\Images\author_photo.png" />
+	  <None Remove="Resources\pipeflowmoni.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AndroidNativeLibrary Include="Platforms\Android\lib\arm64-v8a\libCoolProp.so">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </AndroidNativeLibrary>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EcoCore" Version="7.2.0.16763" />
+		<PackageReference Include="LiveChartsCore.SkiaSharpView.Maui" Version="2.0.0-rc5.4" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls.Core" Version="9.0.60" />
+		<PackageReference Include="NPOI" Version="2.7.3" />
+		<PackageReference Include="Plugin.BLE" Version="3.2.0-beta.1" />
+		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.0" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.60" />
+		<PackageReference Include="Microcharts.Maui" Version="1.0.0" />
+ 
+
+	</ItemGroup>
+
+<ItemGroup>
+    <AndroidNativeLibrary Include="Platforms\Android\lib\arm64-v8a\libCoolProp.so">
+        <Abi>arm64-v8a</Abi>
+    </AndroidNativeLibrary>
+    <AndroidNativeLibrary Include="Platforms\Android\lib\x86_64\libCoolProp.so">
+        <Abi>x86_64</Abi>
+    </AndroidNativeLibrary>
+</ItemGroup>
+
+<ItemGroup>
+  <MauiXaml Update="Controls\MyComboBox.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\AboutPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\AdvancedExchangerPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\ConditionPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\CvPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\DaohangPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\HelpDocumentPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\HelpPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\NewContent1.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\NoisePage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\OneFlangePage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\Page1.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\Page2.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\Page3.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\Page4.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\PidPage1.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\PidPage2.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\PidPage3.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\PumpPage1.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\QPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\QueryPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\ResistorPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\RTDPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\SettingsPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\SignalPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\SO2SimPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\HartToolPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\SteamPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TCProtecterPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TcSimulationPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TempPressurePage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TempTestPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TubeShellUPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\TwoFlangePage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\ValveOpeningPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+  <MauiXaml Update="page\ValveSelectorPage.xaml">
+    <Generator>MSBuild:Compile</Generator>
+  </MauiXaml>
+</ItemGroup>
+
+<ItemGroup>
+  <TrimmerRootAssembly Include="MauiApp2.page.QueryPage" RootMode="library" />
+</ItemGroup>
+
+<ItemGroup>
+  <Folder Include="Resources\Images\formula\" />
+  <Folder Include="新文件夹\" />
+</ItemGroup>
+
+<ItemGroup>
+  <MauiImage Include="Resources\Images\author_photo.png" />
+</ItemGroup>
+
+<ItemGroup>
+  <Compile Update="page\HartToolPage.xaml.cs">
+    <DependentUpon>HartToolPage.xaml</DependentUpon>
+  </Compile>
+</ItemGroup>
+
+
+
+
+
+</Project>

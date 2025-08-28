@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp2"
+    Shell.FlyoutBehavior="Disabled" 
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+    <!-- 禁用侧边栏，让底部导航更清晰 -->
+
+    <!-- 底部导航栏 -->
+    <TabBar>
+        <Tab Title="查询" Icon="search.png">
+            <ShellContent ContentTemplate="{DataTemplate local:page.DaohangPage}" />
+        </Tab>
+
+        <Tab Title="设置" Icon="settings.png">
+            <ShellContent ContentTemplate="{DataTemplate local:page.SettingsPage}" />
+        </Tab>
+
+        <Tab Title="关于" Icon="about.png">
+            <ShellContent ContentTemplate="{DataTemplate local:page.AboutPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>
+
