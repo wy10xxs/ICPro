@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.TwoFlangePage"
+             xmlns:controls="clr-namespace:MauiApp2.Controls"
+             Title="双法兰液位计计算"
+             NavigationPage.HasNavigationBar="True">
+
+    <Grid  ColumnDefinitions="*">
+        <!-- 背景 -->
+        <BoxView Grid.RowSpan="2" Grid.ColumnSpan="1">
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0D47A1" Offset="0"/>
+                    <GradientStop Color="#1976D2" Offset="0.5"/>
+                    <GradientStop Color="#42A5F5" Offset="1"/>
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- 主内容区 -->
+        <Grid Grid.Row="0" Grid.Column="0">
+
+            <Grid RowDefinitions="3*,auto" ColumnDefinitions="*" 
+                  Padding="10" RowSpacing="5"  >
+                <!-- 图形展示区 -->
+                <Frame Grid.Row="0" CornerRadius="15" Padding="0"
+                       BackgroundColor="#1AFFFFFF" HasShadow="True">
+                    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*">
+                        <!-- 动态图形 -->
+                        <GraphicsView x:Name="TankDrawingView"  />
+
+                        <!-- 液位控制 -->
+                        <Grid Grid.Row="1" ColumnDefinitions="2*,*,*,*"   RowDefinitions="auto,auto,auto,auto"
+                              Padding="5,10"  RowSpacing="5"  BackgroundColor="#30000000"    >
+                            <Label Text="液   位：" FontSize="16" TextColor="White"
+                                   VerticalOptions="Center" HorizontalOptions="Center" Grid.Row="0" Grid.Column="0"/>
+                            <Label x:Name="LevelPercentLabel" Text="50" 
+           FontSize="16" TextColor="White" 
+           Grid.Row="0" Grid.Column="1"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"
+           HorizontalTextAlignment="Center"
+           BackgroundColor="Transparent"/>
+                            
+                            <Label Text="%" FontSize="16" TextColor="White"
+       VerticalOptions="Center" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"/>
+
+
+
+                            <!-- 液位控制按钮 -->
+                            <Grid Grid.Row="0" Grid.Column="3" Grid.RowSpan="4"
+          VerticalOptions="Center" HorizontalOptions="Center"
+          RowDefinitions="*,*" >
+                                <Button x:Name="IncreaseLevelButton" 
+                Grid.Row="0"
+                Text="▲" 
+                FontSize="20"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                Clicked="OnIncreaseLevelClicked"/>
+
+                                <Button x:Name="DecreaseLevelButton" 
+                Grid.Row="1"
+                Text="▼" 
+                FontSize="20"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                Clicked="OnDecreaseLevelClicked"/>
+                            </Grid>
+
+                            <Label Text="差   压：" FontSize="16" TextColor="White"  Grid.Row="1"  Grid.Column="0"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label x:Name="CurrentDeltaPLabel" Text="0 " FontSize="16" TextColor="White"  
+                                   Grid.Row="1"  Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="KPa" FontSize="16" TextColor="White"  Grid.Row="1"  Grid.Column="2"
+       VerticalOptions="Center" HorizontalOptions="Center"/>
+
+                            <Label Text="高   度：" FontSize="16" TextColor="White"  Grid.Row="2"  Grid.Column="0"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label x:Name="CurrentHeightLabel" Text="50" FontSize="16" TextColor="White"  
+                                   Grid.Row="2"  Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="m" FontSize="16" TextColor="White"  Grid.Row="2"  Grid.Column="2"
+       VerticalOptions="Center" HorizontalOptions="Center"/>
+
+                            <Label Text="电   流：" FontSize="16" TextColor="White"  Grid.Row="3"  Grid.Column="0"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label x:Name="CurrentOutputLabel" Text="12.0 " FontSize="16" TextColor="White"  
+                                   Grid.Row="3"  Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="mA" FontSize="16" TextColor="White"  Grid.Row="3"  Grid.Column="2"
+       VerticalOptions="Center" HorizontalOptions="Center"/>
+                        </Grid>
+                    </Grid>
+                </Frame>
+
+ 
+                <!-- 输入参数区 -->
+                <Frame Grid.Row="1" Grid.Column="0" CornerRadius="15" Padding="15"
+                       BackgroundColor="#1AFFFFFF" HasShadow="True">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" 
+                          ColumnDefinitions="auto,*" RowSpacing="5" ColumnSpacing="10">
+                        <Label Text="介质密度 ρ₀(kg/m³)：" FontSize="16" TextColor="White"  Grid.Row="0"  Grid.Column="0" />
+                        <Entry x:Name="DensityInput" Keyboard="Numeric" Text="1000"
+                               BackgroundColor="#20000000" TextColor="White"  Grid.Row="0"  Grid.Column="1"/>
+
+                        <Label Text="填充液密度ρ₁ (kg/m³)：" FontSize="16" TextColor="White"  Grid.Row="1"  Grid.Column="0"/>
+                        <Entry x:Name="FillDensityInput" Keyboard="Numeric" Text="950"
+                               BackgroundColor="#20000000" TextColor="White"  Grid.Row="1"  Grid.Column="1"/>
+
+                        <Label Text="双法兰中心距H0 (m)：" FontSize="16" TextColor="White"   Grid.Row="2"  Grid.Column="0"/>
+                        <Entry x:Name="FlangeDistanceInput" Keyboard="Numeric" Text="2.5" 
+                               BackgroundColor="#20000000" TextColor="White"  Grid.Row="2"  Grid.Column="1"/>
+                        <Button Grid.Row="3" Grid.ColumnSpan="2"
+Text="开始计算"
+BackgroundColor="#FFC107"
+TextColor="#1E1E2E"
+FontAttributes="Bold"
+CornerRadius="10"
+HeightRequest="40"
+Clicked="OnInputChanged"/>
+                    </Grid>
+                </Frame>
+            </Grid>
+            <!-- 浮动窗口容器 -->
+            <AbsoluteLayout x:Name="FloatingContainer" 
+                 IsVisible="False"
+                 BackgroundColor="#80000000"
+                 VerticalOptions="FillAndExpand"
+                 HorizontalOptions="FillAndExpand">
+
+                <!-- 浮动窗口 -->
+                <Frame x:Name="ResultFrame" 
+            CornerRadius="15" 
+            Padding="15"
+            BackgroundColor="#1E1E2E"
+            BorderColor="#FFC107"
+            AbsoluteLayout.LayoutBounds="0.5,0.5,0.9,0.7"
+            AbsoluteLayout.LayoutFlags="All">
+                    <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*"
+               RowSpacing="10">
+                        <!-- 标题栏 -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                            <Label Text="双法兰液位计计算结果" 
+                        FontSize="18" 
+                        FontAttributes="Bold"
+                        TextColor="#FFC107"
+                        VerticalOptions="Center"/>
+
+                        </Grid>
+
+                        <!-- 计算结果内容 -->
+                        <ScrollView Grid.Row="1">
+                            <VerticalStackLayout x:Name="ResultContainer" 
+                                     Spacing="15"
+                                     Padding="5">
+                                <!-- 计算结果将动态添加到这里 -->
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <!-- 底部操作按钮 -->
+                        <Button Grid.Row="2"
+                     Text="关闭"
+                     BackgroundColor="#FFC107"
+                     TextColor="#1E1E2E"
+                     FontAttributes="Bold"
+                     CornerRadius="10"
+                     HeightRequest="40"
+                     Clicked="OnCloseResultClicked"/>
+                    </Grid>
+                </Frame>
+            </AbsoluteLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

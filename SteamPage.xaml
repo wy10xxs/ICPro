@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.page.SteamPage"
+    Title="差压节流装置计算器"
+    BackgroundColor="#FAFAFA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- 标题 -->
+            <Label 
+                Text="GB/T 2624 差压节流装置计算器"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#1e88e5"/>
+
+            <Label 
+                Text="基于国家标准 GB/T 2624-2006"
+                FontSize="14"
+                HorizontalOptions="Center"
+                TextColor="#757575"/>
+
+            <!-- 命题选择按钮 -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="5">
+                <Button 
+                    x:Name="Proposition1Button"
+                    Text="命题①"
+                    Clicked="OnProposition1Clicked"
+                    BackgroundColor="#1e88e5"
+                    TextColor="White"
+                    CornerRadius="5"
+                    FontSize="12"/>
+
+                <Button 
+                    x:Name="Proposition2Button"
+                    Text="命题②"
+                    Clicked="OnProposition2Clicked"
+                    BackgroundColor="#e0e0e0"
+                    TextColor="Black"
+                    CornerRadius="5"
+                    FontSize="12"
+                    Grid.Column="1"/>
+
+                <Button 
+                    x:Name="Proposition3Button"
+                    Text="命题③"
+                    Clicked="OnProposition3Clicked"
+                    BackgroundColor="#e0e0e0"
+                    TextColor="Black"
+                    CornerRadius="5"
+                    FontSize="12"
+                    Grid.Column="2"/>
+
+                <Button 
+                    x:Name="Proposition4Button"
+                    Text="命题④"
+                    Clicked="OnProposition4Clicked"
+                    BackgroundColor="#e0e0e0"
+                    TextColor="Black"
+                    CornerRadius="5"
+                    FontSize="12"
+                    Grid.Column="3"/>
+            </Grid>
+
+            <!-- 命题说明 -->
+            <Label 
+                x:Name="PropositionDescription"
+                Text="命题①: 已知节流装置型式、管道内径D、节流开孔直径d、被测流体参数p、μ，根据测得的差压值△p，计算被测流体流量qm或qv。"
+                FontSize="12"
+                TextColor="#616161"
+                LineBreakMode="WordWrap"/>
+
+            <!-- 参数输入区域 -->
+            <Frame 
+                Padding="15"
+                BackgroundColor="White"
+                BorderColor="#e0e0e0"
+                CornerRadius="8">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- 流体类型和取压方式 -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Picker
+                            x:Name="FluidType"
+                            Title="流体类型"
+                            SelectedIndex="0"
+                            SelectedIndexChanged="OnFluidTypeChanged">
+                            <Picker.Items>
+                                <x:String>液体</x:String>
+                                <x:String>气体/蒸汽</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Picker
+                            x:Name="TappingType"
+                            Title="取压方式"
+                            SelectedIndex="0"
+                            Grid.Column="1">
+                            <Picker.Items>
+                                <x:String>法兰取压</x:String>
+                                <x:String>角接取压</x:String>
+                                <x:String>径距取压</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+
+                    <!-- 工作参数 -->
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto">
+                            <Label Text="工作温度" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Temperature" Text="20" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="°C" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Grid.Column="1">
+                            <Label Text="工作压力 (绝对)" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Pressure" Text="0.101325" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="MPa" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 流量和差压参数 -->
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="FlowGroup">
+                            <Label Text="流量 qm" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Flow" Text="10" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="t/h" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Grid.Column="1" x:Name="DeltaPGroup">
+                            <Label Text="差压 Δp" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="DeltaP" Text="10000" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="Pa" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 等熵指数 (仅气体/蒸汽显示) -->
+                    <Grid 
+                        x:Name="KGroup"
+                        ColumnDefinitions="*,*" 
+                        RowDefinitions="Auto"
+                        IsVisible="False">
+                        <Label Text="等熵指数 κ" Grid.Column="0" VerticalOptions="Center"/>
+                        <Entry x:Name="K" Text="1.4" Keyboard="Numeric" Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- 管道参数 -->
+                  
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto">
+                            <Label Text="20℃管道内径 D₂₀" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Dd20" Text="100" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="mm" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Grid.Column="1">
+                            <Label Text="管道线膨胀系数 λᴅ" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="PipeLambda" Text="12" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="10⁻⁶/°C" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 节流件参数 -->
+                   
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="D20OrificeGroup">
+                            <Label Text="20℃开孔直径 d₂₀" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="D20Orifice" Text="50" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="mm" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Grid.Column="1">
+                            <Label Text="节流件线膨胀系数 λᴅ" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="OrificeLambda" Text="17" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="10⁻⁶/°C" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 直径比参数 -->
+                    <Grid 
+                        x:Name="BetaGroup"
+                        ColumnDefinitions="*,*" 
+                        RowDefinitions="Auto"
+                        IsVisible="False">
+                        <Label Text="直径比 β" Grid.Column="0" VerticalOptions="Center"/>
+                        <Entry x:Name="Beta" Text="0.5" Keyboard="Numeric" Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- 流体物性参数 -->
+                   
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto">
+                            <Label Text="工况密度 ρ" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Density" Text="998.2" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="kg/m³" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Grid.Column="1">
+                            <Label Text="动力粘度 μ" Grid.Column="0" VerticalOptions="Center"/>
+                            <Entry x:Name="Viscosity" Text="0.001003" Keyboard="Numeric" Grid.Column="1"/>
+                            <Label Text="Pa·s" Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,30,0"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 计算按钮 -->
+                    <Button 
+                        x:Name="CalculateButton"
+                        Text="计算流量" 
+                        Clicked="OnCalculate"
+                        BackgroundColor="#1e88e5"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Margin="0,10,0,0"/>
+
+                    <!-- 计算结果 -->
+                    <Frame 
+                        x:Name="ResultFrame"
+                        IsVisible="False"
+                        Padding="15"
+                        BackgroundColor="#f5f5f5"
+                        CornerRadius="8">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="计算结果" FontAttributes="Bold" TextColor="#1e88e5"/>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="QmResultGroup">
+                                <Label Text="质量流量 qm:" Grid.Column="0"/>
+                                <Label x:Name="QmResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="QvResultGroup">
+                                <Label Text="体积流量 qv:" Grid.Column="0"/>
+                                <Label x:Name="QvResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="BetaResultGroup">
+                                <Label Text="直径比 β:" Grid.Column="0"/>
+                                <Label x:Name="BetaResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="ReDResultGroup">
+                                <Label Text="雷诺数 Reᴅ:" Grid.Column="0"/>
+                                <Label x:Name="ReDResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="CResultGroup">
+                                <Label Text="流出系数 C:" Grid.Column="0"/>
+                                <Label x:Name="CResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="EpsilonResultGroup">
+                                <Label Text="可膨胀系数 ε:" Grid.Column="0"/>
+                                <Label x:Name="EpsilonResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="DResultGroup">
+                                <Label Text="节流件开孔直径 d:" Grid.Column="0"/>
+                                <Label x:Name="DResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="DeltaPResultGroup">
+                                <Label Text="差压值 Δp:" Grid.Column="0"/>
+                                <Label x:Name="DeltaPResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" x:Name="PressureLossResultGroup">
+                                <Label Text="压力损失 Δω:" Grid.Column="0"/>
+                                <Label x:Name="PressureLossResult" Text="-" Grid.Column="1" HorizontalOptions="End"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

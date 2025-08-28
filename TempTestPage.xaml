@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiApp2.page"
+             x:Class="MauiApp2.page.TempTestPage"
+             xmlns:draw="clr-namespace:MauiApp2.page.Drawing"
+             Title="热电偶测量系统模拟器"
+             Background="#09cadf">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="TextColor" Value="#252A40"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="VerticalOptions" Value="Center"/>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="TextColor" Value="#252A40"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid   RowDefinitions="Auto,200,auto"
+              Padding="10" RowSpacing="5" >
+
+            <!-- 标题 -->
+            <Label  Text="热电偶测量系统模拟器" 
+                   FontSize="24" FontAttributes="Bold"
+                   HorizontalOptions="Center" Margin="0,0,0,10"/>
+
+            <!-- 示意图区域 -->
+            <Frame Grid.Row="1" Padding="0"  
+                   CornerRadius="10" BackgroundColor="#252A40"   >
+                <draw:ThermocoupleDiagramView x:Name="DiagramView"
+                    HotTemp="{Binding Source={x:Reference HotTempSlider}, Path=Value}"
+                    ColdTemp1="{Binding Source={x:Reference ColdTemp1Slider}, Path=Value}"
+                    ColdTemp2="{Binding Source={x:Reference ColdTemp2Slider}, Path=Value}"
+                    WiringType="{Binding Source={x:Reference WiringTypePicker}, Path=SelectedItem}"
+                    />
+            </Frame>
+
+            <!-- 控制面板 -->
+            <Frame Grid.Row="2"  Padding="20" 
+                   CornerRadius="10" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10"  VerticalOptions="Center">
+
+                    <!-- 热电偶配置 -->
+                    <Label Text="热电偶配置" FontSize="18" FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="Auto,3*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnSpacing="10" RowSpacing="10">
+                        <Label Text="热电偶类型:" Grid.Row="0" Grid.Column="0"/>
+                        <Picker x:Name="ThermoTypePicker" Grid.Row="0" Grid.Column="1" 
+                                ItemsSource="{x:Static local:TempTestPage.ThermoTypes}"
+                                SelectedIndex="0"
+                                SelectedIndexChanged="OnParameterChanged"/>
+
+                        <!-- 新增补偿导线类型选择 -->
+                        <Label Text="补偿导线类型:" Grid.Row="1" Grid.Column="0"/>
+                        <Picker x:Name="CompWireTypePicker" Grid.Row="1" Grid.Column="1"
+                                ItemsSource="{x:Static local:TempTestPage.CompWireTypes}"
+                                SelectedIndex="0"
+                                SelectedIndexChanged="OnParameterChanged"/>
+
+                        <Label Text="接线方式:" Grid.Row="2" Grid.Column="0"/>
+                        <Picker x:Name="WiringTypePicker" Grid.Row="2" Grid.Column="1"
+                                ItemsSource="{x:Static local:TempTestPage.WiringTypes}"
+                                SelectedIndex="0"
+                                SelectedIndexChanged="OnParameterChanged"/>
+
+                        <Label Text="测量端温度T:" Grid.Row="3" Grid.Column="0"/>
+                        <Slider x:Name="HotTempSlider" Grid.Row="3" Grid.Column="1" 
+                                Minimum="0" Maximum="1300" Value="450"
+                                ValueChanged="OnParameterChanged"/>
+                        <Label Text="{Binding Source={x:Reference HotTempSlider}, Path=Value, StringFormat='{0:F0}°C'}"
+                               Grid.Row="3" Grid.Column="2" />
+
+                        <Label Text="接线盒温度T1:" Grid.Row="4" Grid.Column="0"/>
+                        <Slider x:Name="ColdTemp1Slider" Grid.Row="4" Grid.Column="1" 
+                                Minimum="0" Maximum="100" Value="85"
+                                ValueChanged="OnParameterChanged"/>
+                        <Label Text="{Binding Source={x:Reference ColdTemp1Slider}, Path=Value, StringFormat='{0:F0}°C'}"
+                               Grid.Row="4" Grid.Column="2" />
+
+                        <Label Text="仪表处温度T2:" Grid.Row="5" Grid.Column="0"/>
+                        <Slider x:Name="ColdTemp2Slider" Grid.Row="5" Grid.Column="1" 
+                                Minimum="0" Maximum="50" Value="25"
+                                ValueChanged="OnParameterChanged"/>
+                        <Label Text="{Binding Source={x:Reference ColdTemp2Slider}, Path=Value, StringFormat='{0:F0}°C'}"
+                               Grid.Row="5" Grid.Column="2" />
+
+
+                    </Grid>
+
+                    <!-- 计算结果 -->
+                    <Frame CornerRadius="10" BackgroundColor="#252A40" Padding="15">
+                        <VerticalStackLayout Spacing="10">
+                            <HorizontalStackLayout  HorizontalOptions="Center"  VerticalOptions="Center"  Spacing="15">
+                            <Label Text="计算结果" FontSize="18" FontAttributes="Bold"  TextColor="White"
+                                   HorizontalOptions="Center"/>
+                            <!-- 补偿开关 -->
+                            <HorizontalStackLayout HorizontalOptions="End" Margin="15,0" >
+                                <CheckBox x:Name="CompensationCheckBox"   Color="White"
+                  IsChecked="True"
+                  CheckedChanged="OnCompensationChanged"/>
+                                <Label Text="开启冷端补偿" VerticalTextAlignment="Center" TextColor="White"/>
+                            </HorizontalStackLayout>
+                            </HorizontalStackLayout>
+                            <Grid ColumnDefinitions="auto,auto" RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="10" RowSpacing="10">
+                                <Label Text="测量温度:" Grid.Row="0" Grid.Column="0" FontSize="16"  TextColor="White"/>
+                                <Label x:Name="MeasuredTempLabel" Text="452.6°C" Grid.Row="0" Grid.Column="1"
+                                       FontSize="16" FontAttributes="Bold" TextColor="#4FC1E9"/>
+
+                                <Label Text="真实温度:" Grid.Row="1" Grid.Column="0" FontSize="16" TextColor="White"/>
+                                <Label Text="{Binding Source={x:Reference HotTempSlider}, Path=Value, StringFormat='{0:F0}°C'}" 
+                                       Grid.Row="1" Grid.Column="1" FontSize="16"     TextColor="yellow"/>
+
+                                <Label Text="误差:" Grid.Row="2" Grid.Column="0" FontSize="16"  TextColor="White" />
+                                <Label x:Name="ErrorLabel" Text="+2.6°C (0.58%)" Grid.Row="2" Grid.Column="1"
+                                       FontSize="16" FontAttributes="Bold" TextColor="#ED5565"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </ScrollView>
+</ContentPage>

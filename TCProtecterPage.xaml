@@ -1,0 +1,78 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.page.TCProtecterPage"
+    Title="热电偶保护套材料推荐"
+    BackgroundColor="#1E1E2E">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="15" RowSpacing="0">
+        <!-- 标题 -->
+        <Label Grid.Row="0"
+               Text="热电偶保护套材料推荐"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#1A56DB"
+               HorizontalOptions="Center"
+               Margin="0,0,0,15"/>
+
+        <!-- 固定表头 -->
+        <Grid Grid.Row="1" 
+              BackgroundColor="#1A56DB"
+              HeightRequest="40"
+              ColumnDefinitions="2*,2*,3*"
+              Padding="10,0">
+            <Label Text="介质" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   FontSize="14"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   Grid.Column="0"/>
+            <Label Text="环境状态" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   FontSize="14"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   Grid.Column="1"/>
+            <Label Text="推荐材料" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   FontSize="14"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   Grid.Column="2"/>
+        </Grid>
+
+        <!-- 内容区域 -->
+        <Grid Grid.Row="2">
+            <!-- 加载指示器 -->
+            <ActivityIndicator x:Name="loadingIndicator"
+                               IsRunning="True"
+                               Color="#1A56DB"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+            <!-- HTML 表格容器 (只包含数据行) -->
+            <WebView x:Name="webView"
+                     IsVisible="False"
+                     VerticalOptions="FillAndExpand"
+                     HorizontalOptions="FillAndExpand"/>
+        </Grid>
+
+        <!-- 底部说明区域 -->
+        <Frame Grid.Row="3"
+               Padding="15"
+               CornerRadius="12"
+                BackgroundColor="#1E1E2E"
+                BorderColor="#FFC107"
+               HasShadow="False"
+               Margin="0,15,0,0">
+            <Label Text="上表可作为根据过程流体选择热电偶护套和套管材料的指南。其中包括催化反应、污染和电解等因素。但是，在很多情况下，还必须考虑其它因素。这些推荐仅是基于最经济实惠的材料选择原则提供的指导。"
+                   FontSize="13"
+                   TextColor="#1E3A8A"
+                   LineBreakMode="WordWrap"
+                   LineHeight="1.4"/>
+        </Frame>
+    </Grid>
+</ContentPage>

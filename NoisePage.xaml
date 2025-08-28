@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.NoisePage"
+             Title="NoisePage"
+             BackgroundColor="White">
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid RowSpacing="5" Padding="15"
+      RowDefinitions="Auto, 2*, 3.5*, Auto"
+      ColumnDefinitions="*">
+
+        <!-- 1. 流体类型选择按钮区域 -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="15" HorizontalOptions="Fill">
+            <Button x:Name="WaterButton"
+        Text="液体"
+        Clicked="OnFluidTypeSelected"
+        Grid.Column="0"
+        HorizontalOptions="Fill"
+        CornerRadius="10" />
+
+            <Button x:Name="SteamButton"
+        Text="蒸汽"
+        Clicked="OnFluidTypeSelected"
+        Grid.Column="1"
+        HorizontalOptions="Fill"
+        CornerRadius="10" />
+
+            <Button x:Name="GasButton"
+        Text="气体"
+        Clicked="OnFluidTypeSelected"
+        Grid.Column="2"
+        HorizontalOptions="Fill"
+        CornerRadius="10" />
+        </Grid>
+
+        <!-- 2. 参数输入区域，设置固定高度并可滚动 -->
+        <Border Grid.Row="2" Stroke="Transparent" StrokeThickness="0.5" BackgroundColor="#FAFAFA" Padding="5"  x:Name="B1" >
+            <ScrollView>
+                <Grid  x:Name="ParameterInputArea"   ColumnDefinitions="Auto,*,*" RowSpacing="0"  RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+
+                    <Label Grid.Column="0" Grid.Row="0" Text="质量流量Mm：" VerticalOptions="Center"/>
+                    <Entry x:Name="Mm" Grid.Column="1" Grid.Row="0"  Text="108000" />
+                    <Label Grid.Row="0" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="kg/h" />
+
+                    <Label Grid.Column="0"    Grid.Row="1" Text="Cv 值：" VerticalOptions="Center"/>
+                    <Entry  x:Name="CvEntry"  Grid.Row="1" Grid.Column="1" Placeholder="例如：20"  Text="90"/>
+
+
+                    <Label Grid.Column="0" Grid.Row="2" Text="上游压力 P1 ：" VerticalOptions="Center"/>
+                    <Entry x:Name="P1Entry" Grid.Column="1" Grid.Row="2" Placeholder="例如：5.0" Text="1000"/>
+                    <Label Grid.Row="2" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="kPa(a)" />
+
+                    <Label Grid.Column="0" Grid.Row="3" Text="下游压力P2 ：" VerticalOptions="Center"/>
+                    <Entry x:Name="P2Entry" Grid.Column="1" Grid.Row="3" Placeholder="例如：3.5"  Text="800"/>
+                    <Label Grid.Row="3" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="kPa(a)" />
+
+
+                    <Label Grid.Column="0" Grid.Row="4" Text="温度 T (℃)：" VerticalOptions="Center"/>
+                    <Entry x:Name="TempEntry" Grid.Column="1" Grid.Row="4" Placeholder="例如：25"  Text="20"/>
+                    <Label Grid.Row="4" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="℃ "/>
+
+
+                    <Label Grid.Column="0" Grid.Row="5" Text="密度 ρ (kg/m³)：" VerticalOptions="Center"/>
+                    <Entry x:Name="DensityEntry" Grid.Column="1" Grid.Row="5" Placeholder="例如：998"  Text="997"/>
+                    <Label Grid.Row="5" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="kg/m³" />
+
+                    <Label Grid.Column="0" Grid.Row="6" Text="声速 c (m/s)：" VerticalOptions="Center"/>
+                    <Entry x:Name="SoundSpeedEntry" Grid.Column="1" Grid.Row="6" Placeholder="例如：1482" Text="1400"/>
+                    <Label Grid.Column="2" Grid.Row="6"   VerticalOptions="Center"   Margin="10,0"  Text="m/s" />
+
+                    <Label Grid.Column="0" Grid.Row="7" Text="下游管道内径 Di ：" VerticalOptions="Center"/>
+                    <Entry x:Name="DiameterEntry" Grid.Column="1" Grid.Row="7" Placeholder="例如：50" Text="107.1"/>
+                    <Label Grid.Column="2" Grid.Row="7"   VerticalOptions="Center"   Margin="10,0"  Text="mm" />
+
+                    <Label Grid.Column="0" Grid.Row="8" Text="管壁厚度 tp：" VerticalOptions="Center"/>
+                    <Entry x:Name="tpEntry" Grid.Column="1" Grid.Row="8" Placeholder="例如：5"  Text="3.6"/>
+                    <Label Grid.Column="2" Grid.Row="8"   VerticalOptions="Center"   Margin="10,0"  Text="mm" />
+
+                    <Label Grid.Column="0" Grid.Row="9" Text="阀座直径 do：" VerticalOptions="Center"/>
+                    <Entry x:Name="doEntry" Grid.Column="1" Grid.Row="9" Placeholder="例如：50"  Text="100"/>
+                    <Label Grid.Column="2" Grid.Row="9"   VerticalOptions="Center"   Margin="10,0"  Text="mm" />
+
+                    <Label Grid.Column="0" Grid.Row="10" Text="阀入口直径 d ：" VerticalOptions="Center"/>
+                    <Entry x:Name="dEntry" Grid.Column="1" Grid.Row="10" Placeholder="例如：50" Text="100"/>
+                    <Label Grid.Column="2" Grid.Row="10"   VerticalOptions="Center"   Margin="10,0"  Text="mm" />
+
+                    <Label Grid.Column="0" Grid.Row="11" Text="FL：" VerticalOptions="Center"/>
+                    <Entry x:Name="FLEntry" Grid.Column="1" Grid.Row="11" Placeholder="例如：0.9" Text="0.92"/>
+                    <Button Grid.Row="11" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked" />
+                    
+                    <Label Grid.Column="0" Grid.Row="12" Text="xT：" VerticalOptions="Center"/>
+                    <Entry x:Name="xTEntry" Grid.Column="1" Grid.Row="12" Placeholder="例如：0.7" Text="0.7"/>
+                    <Button Grid.Row="12" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked" />
+
+                    <Label Grid.Column="0" Grid.Row="13" Text="Fd：" VerticalOptions="Center"/>
+                    <Entry x:Name="FdEntry" Grid.Column="1" Grid.Row="13" Placeholder="例如：0.42" Text="0.42"/>
+                    <Button Grid.Row="13" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked"  />
+
+                    <Label Grid.Column="0" Grid.Row="14" Text="rw：" VerticalOptions="Center"/>
+                    <Entry x:Name="rwEntry" Grid.Column="1" Grid.Row="14" Placeholder="例如：0.7"  Text="0.25"/>
+
+                    <Label Grid.Column="0" Grid.Row="15" Text="γ：" VerticalOptions="Center"/>
+                    <Entry x:Name="γEntry" Grid.Column="1" Grid.Row="15" Placeholder="例如：0.7"   Text="1.4"/>
+                    <Button Grid.Row="15" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnConditionClicked"  />
+                    
+                    <Label Grid.Column="0" Grid.Row="16" Text="Fγ：" VerticalOptions="Center"/>
+                    <Entry x:Name="FγEntry" Grid.Column="1" Grid.Row="16" Placeholder="例如：0.7"   Text="1"/>
+                    <Button Grid.Row="16" Grid.Column="2"  VerticalOptions="Center"   Margin="10,0"  Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnConditionClicked"  />
+
+                    <Label Grid.Column="0" Grid.Row="17" Text="饱和蒸汽压Pv：" VerticalOptions="Center"  />
+                    <Entry x:Name="PvEntry" Grid.Column="1" Grid.Row="17" Placeholder="例如：10"   Text="2.32"/>
+                    <Label Grid.Column="2" Grid.Row="17" Text="kPa(a)" VerticalOptions="Center"  />
+
+
+                    <Label Grid.Column="0" Grid.Row="18" Text="气体分子量M：" VerticalOptions="Center"     />
+                    <Entry x:Name="MEntry" Grid.Column="1" Grid.Row="18" Placeholder="例如：10"  Text="28.9"/>
+                    <Label Grid.Column="2" Grid.Row="18" Text="g/mol" VerticalOptions="Center"  />
+
+                    <Label Grid.Column="0" Grid.Row="19" Text="大气压：" VerticalOptions="Center"     />
+                    <Entry x:Name="PsEntry" Grid.Column="1" Grid.Row="19" Placeholder="例如：10"  Text="101325"/>
+                    <Label Grid.Column="2" Grid.Row="19" Text="Pa" VerticalOptions="Center"  />
+
+                    <HorizontalStackLayout  Grid.Column="0" Grid.Row="20">
+                        <CheckBox CheckedChanged="OnCheckBoxCheckedChanged"   x:Name="checkbox"/>
+                        <Label Text="多孔装饰的阀" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+
+                    <Label Grid.Column="0" Grid.Row="21" Text="多孔修整孔径dH：" VerticalOptions="Center"  TextColor="Red"   />
+                    <Entry x:Name="dH" Grid.Column="1" Grid.Row="21" Placeholder="例如：10"  />
+                    <Label Grid.Column="2" Grid.Row="21" Text="mm" VerticalOptions="Center"  />
+                    
+                    <Label Grid.Column="0" Grid.Row="22" Text="多孔阀流道数量No.：" VerticalOptions="Center" TextColor="Red"/>
+                    <Entry x:Name="No" Grid.Column="1" Grid.Row="22" Placeholder="3，4，5，6"/>
+
+                    
+
+                </Grid>
+            </ScrollView>
+        </Border>
+
+
+
+        <!-- 3. 结果显示区域，加大高度、加边框 -->
+        <Border Grid.Row="1" Stroke="LightGray" StrokeThickness="0.5" BackgroundColor="#F0F8FF" Padding="10" x:Name="s1">
+            <ScrollView>
+                <Label x:Name="ResultLabel"
+               FontSize="15"
+               TextColor="Blue"
+               LineBreakMode="WordWrap"
+               VerticalOptions="Start"
+               HorizontalOptions="Fill"
+               VerticalTextAlignment="Start" />
+            </ScrollView>
+        </Border>
+
+
+
+        <!-- 4. 计算按钮 -->
+        <Button Grid.Row="3" Text="计算噪音" Clicked="OnCalculateClicked" />
+
+    </Grid>
+</ContentPage>

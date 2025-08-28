@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.ConditionPage"
+             Title="选择常用参数"
+             BackgroundColor="White">
+    <ScrollView>
+        <StackLayout>
+            <Label    VerticalOptions="Center"  HorizontalOptions="Center"   Text="气体与蒸汽的Fγ,Pc常数" FontSize="18"  TextColor="Blue"/>
+            <CollectionView x:Name="CanshuListView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnValveSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="LightGray" 
+                           Margin="10,1" 
+                           Padding="10"
+                           BackgroundColor="White">
+                        <Label Text="{Binding Display}" 
+                               FontSize="16"
+                               LineBreakMode="WordWrap"/>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="取消"
+                Clicked="OnCancelClicked"
+                TextColor="Black"
+                Margin="20"
+                HeightRequest="50"/>
+    </StackLayout>
+    </ScrollView>
+</ContentPage>

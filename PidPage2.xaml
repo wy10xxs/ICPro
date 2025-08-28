@@ -1,0 +1,386 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             x:Class="MauiApp2.page.PidPage2"
+             Title="水箱液位控制模拟器"
+             BackgroundColor="#0F172A">
+
+    <ContentPage.Resources>
+        <Style TargetType="Frame">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderColor" Value="#1E293B"/>
+            <Setter Property="BackgroundColor" Value="#1E293B"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="HasShadow" Value="True"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#E2E8F0"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="BackgroundColor" Value="#3B82F6"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="#1E293B"/>
+            <Setter Property="TextColor" Value="#CBD5E1"/>
+            <Setter Property="PlaceholderColor" Value="#94A3B8"/>
+           
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <!-- 标题区域 -->
+            <Frame BackgroundColor="#3B82F6">
+                <Grid>
+                    <Label Text="水箱液位控制模拟器"  
+               FontSize="20" 
+               TextColor="White"  VerticalOptions="Center"
+               HorizontalOptions="Center" 
+               FontAttributes="Bold"/>
+
+                    <!-- 添加帮助按钮 -->
+                    <Button x:Name="HelpButton" 
+                Text="?" 
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                WidthRequest="40"
+                HeightRequest="40"
+                CornerRadius="20"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Margin="0,0,20,0"/>
+                </Grid>
+            </Frame>
+
+            <!-- 水箱状态指示器 -->
+            <Frame>
+                <Grid ColumnDefinitions="1.2*, 1*, 1*" RowDefinitions="Auto" ColumnSpacing="15">
+                    <!-- 当前液位区域 -->
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="5">
+                        <Label Text="当前液位" FontSize="14" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                        <Label x:Name="CurrentLevelLabel" Text="50%" FontSize="28" FontAttributes="Bold" TextColor="#EF4444" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- 阀门状态区域 -->
+                    <Grid Grid.Column="2"  Grid.Row="0" RowSpacing="8" ColumnDefinitions="Auto, *" RowDefinitions="*,*">
+                        <Label Text="进水阀" Grid.Row="0" Grid.Column="0" FontSize="14" TextColor="#94A3B8"/>
+                        <Label x:Name="InflowValveLabel" Text="50%" Grid.Row="0" Grid.Column="1" FontSize="14" TextColor="#10B981" HorizontalOptions="End"/>
+
+                        <Label Text="出水阀" Grid.Row="1" Grid.Column="0" FontSize="14" TextColor="#94A3B8"/>
+                        <Label x:Name="OutflowValveLabel" Text="30%" Grid.Row="1" Grid.Column="1" FontSize="14" TextColor="#60A5FA" HorizontalOptions="End"/>
+                    </Grid>
+
+                    <!-- 设定值与平衡液位区域 -->
+                    <Grid Grid.Column="1" Grid.Row="1"  RowSpacing="8" ColumnDefinitions="Auto, *"  RowDefinitions="*,*">
+                        <Label Text="设定液位" Grid.Row="0" Grid.Column="0" FontSize="14" TextColor="#94A3B8"/>
+                        <Label x:Name="SetpointLabel" Text="60%" Grid.Row="0" Grid.Column="1" FontSize="14" TextColor="#8B5CF6" HorizontalOptions="End"/>
+
+                        <Label Text="平衡液位" Grid.Row="1" Grid.Column="0" FontSize="14" TextColor="#94A3B8"/>
+                        <Label x:Name="BalanceLevelLabel" Text="55%" Grid.Row="1" Grid.Column="1" FontSize="14" TextColor="#F59E0B" HorizontalOptions="End"/>
+                    </Grid>
+                </Grid>
+            </Frame>
+
+            <!-- 图表区域 -->
+            <Frame Padding="0">
+                <VerticalStackLayout Spacing="0" Background="#1E293B">
+                    <lvc:CartesianChart x:Name="PidChart" HeightRequest="220"
+                                        Series="{Binding SeriesCollection}"
+                                        XAxes="{Binding XAxes}"
+                                        YAxes="{Binding YAxes}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 控制面板 -->
+            <Frame BackgroundColor="#1E293B">
+                <VerticalStackLayout Spacing="15" >
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10" >
+                        <VerticalStackLayout Spacing="5"  Grid.Column="0">
+                            <Label Text="运行状态" FontSize="14" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                            <Switch x:Name="RunToggle" IsToggled="False" HorizontalOptions="Center"
+                                    OnColor="#10B981" ThumbColor="#10B981"/>
+                            <Label Text="{Binding Source={x:Reference RunToggle}, Path=IsToggled, 
+                                         StringFormat='状态: {0}'}" FontSize="12" HorizontalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference RunToggle}, Path=IsToggled}" Value="True">
+                                        <Setter Property="Text" Value="运行中"/>
+                                        <Setter Property="TextColor" Value="#10B981"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference RunToggle}, Path=IsToggled}" Value="False">
+                                        <Setter Property="Text" Value="已停止"/>
+                                        <Setter Property="TextColor" Value="#EF4444"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5" Grid.Column="1">
+                            <Label Text="控制模式" FontSize="14" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                            <Switch x:Name="AutoManualToggle" IsToggled="True" HorizontalOptions="Center"
+                                    OnColor="#3B82F6" ThumbColor="#3B82F6"/>
+                            <Label Text="{Binding Source={x:Reference AutoManualToggle}, Path=IsToggled, 
+                                         StringFormat='模式: {0}'}" FontSize="12" HorizontalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference AutoManualToggle}, Path=IsToggled}" Value="True">
+                                        <Setter Property="Text" Value="自动控制"/>
+                                        <Setter Property="TextColor" Value="#3B82F6"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference AutoManualToggle}, Path=IsToggled}" Value="False">
+                                        <Setter Property="Text" Value="手动控制"/>
+                                        <Setter Property="TextColor" Value="#F59E0B"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5" Grid.Column="2">
+                            <Label Text="控制结构" FontSize="14" TextColor="#94A3B8" HorizontalOptions="Center"/>
+                            <Switch x:Name="ControlStructurePicker" IsToggled="True" HorizontalOptions="Center"
+        OnColor="#00d2d3" ThumbColor="#00d2d3"/>
+                            <Label Text="{Binding Source={x:Reference ControlStructurePicker}, Path=IsToggled, 
+             StringFormat='模式: {0}'}" FontSize="12" HorizontalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference ControlStructurePicker}, Path=IsToggled}" Value="True">
+                                        <Setter Property="Text" Value="单回路"/>
+                                        <Setter Property="TextColor" Value="#00d2d3"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference ControlStructurePicker}, Path=IsToggled}" Value="False">
+                                        <Setter Property="Text" Value="串级控制"/>
+                                        <Setter Property="TextColor" Value="#F59E0B"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+
+                        <!-- 在阀门控制区域添加状态指示器 -->
+                        <VerticalStackLayout Spacing="5" Grid.Column="3"  VerticalOptions="Center">
+                            <Label x:Name="AutoTuneStatusLabel" Text="自动整定"   HorizontalOptions="Center"
+               FontSize="14" TextColor="#8B5CF6"
+               VerticalOptions="Center"/>
+
+                            <Switch x:Name="AutoTuneButton" IsToggled="False" HorizontalOptions="Center"
+OnColor="#8B5CF6" ThumbColor="#8B5CF6"/>
+                            <Label Text="{Binding Source={x:Reference AutoTuneButton}, Path=IsToggled, 
+     StringFormat='模式: {0}'}" FontSize="12" HorizontalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference AutoTuneButton}, Path=IsToggled}" Value="True">
+                                        <Setter Property="Text" Value="整定开启"/>
+                                        <Setter Property="TextColor" Value="#8B5CF6"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Source={x:Reference AutoTuneButton}, Path=IsToggled}" Value="False">
+                                        <Setter Property="Text" Value="整定结束"/>
+                                        <Setter Property="TextColor" Value="#00d2d3"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <!--<Button x:Name="AutoTuneButton" Text="自动整定" CornerRadius="8"  Padding="5"
+            BackgroundColor="#8B5CF6" TextColor="White"  VerticalOptions="Center"/>-->
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- 手动控制滑块 (仅在手动模式下显示) -->
+                    <Grid x:Name="ManualControlPanel"   ColumnDefinitions="auto,2*,auto" IsVisible="False"  RowDefinitions="*,*">
+                        <Label Text="进水阀开度" FontSize="14" TextColor="#94A3B8"    Grid.Row="0" Grid.Column="0" VerticalOptions="Center"/>
+                        <Slider x:Name="ManualValveSlider" Minimum="0" Maximum="100" Value="50"  Grid.Row="0"  Grid.Column="1"  VerticalOptions="Center"
+                                MinimumTrackColor="#00d2d3" MaximumTrackColor="#334155" ThumbColor="#00d2d3"/>
+                        <Label Text="{Binding Source={x:Reference ManualValveSlider}, Path=Value, StringFormat='{0:F0}%'}" 
+                               FontSize="14" TextColor="#00d2d3" HorizontalOptions="Center"  Grid.Row="0" Grid.Column="2" VerticalOptions="Center"/>
+
+                        <Label Text="出水阀开度" FontSize="14" TextColor="#94A3B8"  Grid.Row="1" Grid.Column="0"  VerticalOptions="Center"/>
+                        <Slider x:Name="ManualOutflowSlider" Minimum="0" Maximum="100" Value="30" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center"
+            MinimumTrackColor="#3B82F6" MaximumTrackColor="#334155" ThumbColor="#3B82F6"/>
+                        <Label Text="{Binding Source={x:Reference ManualOutflowSlider}, Path=Value, StringFormat='{0:F0}%'}" 
+           FontSize="14" TextColor="#3B82F6" HorizontalOptions="Center" Grid.Row="1" Grid.Column="2"  VerticalOptions="Center"/>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 参数设置卡片 (带切换功能) -->
+            <Frame>
+                <VerticalStackLayout Spacing="0">
+                    <!-- 选项卡标题 -->
+                    <Grid ColumnDefinitions="*,*" BackgroundColor="#334155" HeightRequest="40">
+                        <Button x:Name="PidTabButton" Text="PID参数" CornerRadius="0" 
+            BackgroundColor="#3B82F6" TextColor="White" 
+            FontAttributes="Bold" Grid.Column="0"/>
+
+                        <Button x:Name="ProcessTabButton" Text="过程参数" CornerRadius="0" 
+            BackgroundColor="Transparent" TextColor="#94A3B8" 
+            Grid.Column="1"/>
+                    </Grid>
+
+                    <!-- 内容区域 -->
+                    <Grid x:Name="ParamCardsContainer"  >
+                        <!-- PID参数卡片 -->
+                        <Frame x:Name="PidParamsCard" CornerRadius="0" Padding="15" BackgroundColor="#1E293B" IsVisible="True">
+                            <Grid RowDefinitions="auto,auto,auto,auto" RowSpacing="10" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <!-- 比例增益 -->
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                                    <Label Text="比例增益 (Kp)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="KpEntry" Placeholder="0.0" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="0.8" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 积分时间 -->
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                                    <Label Text="积分时间 (Ti)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="TiEntry" Placeholder="秒" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="10.0" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 微分时间 -->
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="4">
+                                    <Label Text="微分时间 (Td)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="TdEntry" Placeholder="秒" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="0.5" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 滤波系数 -->
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                                    <Label Text="滤波系数 (N)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="FilterEntry" Placeholder="1-20" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="10" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 死区设置 -->
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                                    <Label Text="死区 (Deadband)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="DeadbandEntry" Placeholder="单位" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="0.5" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 输出限幅 -->
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                                    <Label Text="输出限幅 (%)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="OutputLimitEntry" Placeholder="0-100" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="100" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                               
+                            </Grid>
+                        </Frame>
+
+                        
+                        <!-- 过程参数卡片 -->
+                        <Frame x:Name="ProcessParamsCard" CornerRadius="0" Padding="15" BackgroundColor="#1E293B" IsVisible="False">
+                            <Grid RowDefinitions="auto,auto,auto,auto" RowSpacing="10" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <!-- 水箱截面积 -->
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                                    <Label Text="水箱截面积 (m²)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="TankAreaEntry" Placeholder="m²" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="2.0" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 最大进水量 -->
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                                    <Label Text="最大进水量 (L/s)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="MaxInflowEntry" Placeholder="L/s" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="10.0" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 出水流速 -->
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="4">
+                                    <Label Text="最大出水量 (L/s)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="OutflowRateEntry" Placeholder="L/s" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="5.0" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 初始液位 -->
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                                    <Label Text="初始液位 (%)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="InitialLevelEntry" Placeholder="%" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="50" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 设定液位 -->
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                                    <Label Text="设定液位 (%)" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="SetpointEntry" Placeholder="%" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="60" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+                                <!-- 噪声幅值 -->
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                                    <Label Text="噪声幅值" FontSize="12" TextColor="#94A3B8"/>
+                                    <Entry x:Name="NoiseEntry" Placeholder="0-1" Keyboard="Numeric" 
+                                           BackgroundColor="#1E293B" Text="0.05" TextColor="#CBD5E1"/>
+                                </VerticalStackLayout>
+
+
+
+                            </Grid>
+                        </Frame>
+
+                    </Grid>
+
+                        <!-- 扰动设置 -->
+                        <VerticalStackLayout  Spacing="0">
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                <Button x:Name="StepTestButton" Text="阶跃测试" CornerRadius="8" 
+BackgroundColor="#8B5CF6" TextColor="White"/>
+                                <Button x:Name="DisturbanceButton" Text="添加扰动" CornerRadius="8" 
+BackgroundColor="#EC4899" TextColor="White" Grid.Column="1"/>
+                                <Button x:Name="ResetButton" Text="重置" CornerRadius="8" 
+BackgroundColor="#6B7280" TextColor="White" Grid.Column="2"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                   
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <!-- 性能指标 -->
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="性能指标" FontSize="16" FontAttributes="Bold" TextColor="#E2E8F0"/>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6" Grid.Column="0">
+                            <Label Text="上升时间" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="RiseTimeLabel" Text="--" FontSize="14" TextColor="#3B82F6"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6" Grid.Column="1">
+                            <Label Text="调节时间" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="SettlingTimeLabel" Text="--" FontSize="14" TextColor="#8B5CF6"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6" Grid.Column="2">
+                            <Label Text="超调量" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="OvershootLabel" Text="--" FontSize="14" TextColor="#EF4444"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                        <VerticalStackLayout Spacing="6" Grid.Column="0">
+                            <Label Text="IAE" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="IaeLabel" Text="--" FontSize="14" TextColor="#10B981"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6" Grid.Column="1">
+                            <Label Text="ISE" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="IseLabel" Text="--" FontSize="14" TextColor="#F59E0B"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6" Grid.Column="2">
+                            <Label Text="ITAE" FontSize="12" TextColor="#94A3B8"/>
+                            <Label x:Name="ItaeLabel" Text="--" FontSize="14" TextColor="#EC4899"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

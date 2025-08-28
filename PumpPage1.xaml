@@ -1,0 +1,304 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.page.PumpPage1"
+    Title="泵功率计算器"
+    BackgroundColor="#F5FAFF"
+    xmlns:local="clr-namespace:MauiApp2.page">
+
+    <Grid RowDefinitions="auto,auto,auto,Auto"
+          Padding="15"
+          RowSpacing="10"
+          VerticalOptions="FillAndExpand">
+
+        <!-- 计算模式切换 -->
+        <Frame Grid.Row="0" 
+               CornerRadius="10" 
+               BackgroundColor="#E8F4FD" 
+               Padding="10" 
+               Margin="0,0,0,5">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                <RadioButton x:Name="PowerModeRadioButton" 
+                             Content="功率计算" 
+                             IsChecked="True"
+                             CheckedChanged="OnModeChanged"
+                             TextColor="#2980b9"
+                             FontAttributes="Bold"
+                             FontSize="14"/>
+
+                <RadioButton x:Name="FlowModeRadioButton" 
+                             Content="流量计算" 
+                             CheckedChanged="OnModeChanged"
+                             TextColor="#2980b9"
+                             FontAttributes="Bold"
+                             FontSize="14"/>
+
+                <Button Grid.Column="1" 
+            Text="帮助" 
+            Clicked="OnHelpClicked"
+            BackgroundColor="Transparent"
+            TextColor="Blue"
+            FontAttributes="Bold"
+            FontSize="14"
+            WidthRequest="70"
+            HeightRequest="30"
+            CornerRadius="5"/>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <!-- 功率计算结果 -->
+        <Frame Grid.Row="1" 
+               CornerRadius="10" 
+               BackgroundColor="#E8F4FD" 
+               Padding="10" 
+               Margin="0,5"
+               x:Name="PowerResultsGrid">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="轴功率 (kW)" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                           FontSize="14"/>
+                    <Label x:Name="ShaftPowerLabel" 
+                           Text="0.00" 
+                           FontSize="20" 
+                           TextColor="#2980b9"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="电机功率 (kW)" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                           FontSize="14"/>
+                    <Label x:Name="MotorPowerLabel" 
+                           Text="0.00" 
+                           FontSize="20" 
+                           TextColor="#27ae60"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- 流量计算结果 -->
+        <Frame Grid.Row="1" 
+               CornerRadius="10" 
+               BackgroundColor="#E8F4FD" 
+               Padding="10" 
+               Margin="0,5"
+               x:Name="FlowResultGrid" 
+               IsVisible="False">
+
+
+            <Grid  ColumnSpacing="15"  ColumnDefinitions="*,*">
+                <Label Text="流量 (m³/h)"   Grid.Column="0"
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                           FontSize="18"/>
+                <Label x:Name="CalculatedFlowLabel"   Grid.Column="1"
+                           Text="0.00" 
+                           FontSize="20" 
+                           TextColor="#d35400"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"/>
+
+            </Grid>
+
+        </Frame>
+
+        <!-- 基本参数 -->
+        <Frame Grid.Row="2" 
+               CornerRadius="10" 
+               BackgroundColor="White" 
+               Padding="10" 
+               Margin="0,5">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="基本参数" 
+                       FontSize="14" 
+                       FontAttributes="Bold" 
+                       Margin="0,0,0,2"/>
+
+                <!-- 流量参数 (功率计算模式) -->
+                <Grid x:Name="FlowInputGrid" 
+                      ColumnDefinitions="0.6*,*,0.4*" 
+                      ColumnSpacing="8"
+                      HeightRequest="40">
+                    <Label Text="流量 (m³/h):" 
+                           VerticalOptions="Center" 
+                           FontSize="14"/>
+                    <Entry x:Name="FlowRateEntry" 
+                           Grid.Column="1"
+                           Keyboard="Numeric" 
+                           Placeholder="输入流量"
+                           FontSize="14"/>
+                    <Label Text="> 0" 
+                           Grid.Column="2" 
+                           TextColor="Gray" 
+                           VerticalOptions="Center"
+                           FontSize="12"/>
+                </Grid>
+
+                <!-- 电机功率参数 (流量计算模式) -->
+                <Grid x:Name="MotorPowerInputGrid" 
+                      ColumnDefinitions="0.6*,*,0.4*" 
+                      ColumnSpacing="8"
+                      HeightRequest="40"
+                      IsVisible="False">
+                    <Label Text="电机功率 (kW):" 
+                           VerticalOptions="Center" 
+                           FontSize="14"/>
+                    <Entry x:Name="MotorPowerEntry" 
+                           Grid.Column="1"
+                           Keyboard="Numeric" 
+                           Placeholder="输入电机功率"
+                           FontSize="14"/>
+                    <Label Text="> 0" 
+                           Grid.Column="2" 
+                           TextColor="Gray" 
+                           VerticalOptions="Center"
+                           FontSize="12"/>
+                </Grid>
+
+                <!-- 扬程参数 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+                      ColumnSpacing="8"
+                      HeightRequest="40">
+                    <Label Text="扬程 (m):" 
+                           VerticalOptions="Center" 
+                           FontSize="14"/>
+                    <Entry x:Name="HeadEntry" 
+                           Grid.Column="1"
+                           Keyboard="Numeric" 
+                           Placeholder="输入扬程"
+                           FontSize="14"/>
+                    <Label Text="> 0" 
+                           Grid.Column="2" 
+                           TextColor="Gray" 
+                           VerticalOptions="Center"
+                           FontSize="12"/>
+                </Grid>
+
+                <!-- 介质密度 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+                      ColumnSpacing="8"
+                      HeightRequest="40">
+                    <Label Text="密度 (kg/m³):" 
+                           VerticalOptions="Center" 
+                           FontSize="14"/>
+                    <Entry x:Name="DensityEntry" 
+                           Grid.Column="1"
+                           Keyboard="Numeric" 
+                           Placeholder="输入密度"
+                           FontSize="14"/>
+                    <Label Text="水:1000" 
+                           Grid.Column="2" 
+                           TextColor="Gray" 
+                           VerticalOptions="Center"
+                           FontSize="12"/>
+                </Grid>
+
+                <Label Text="效率参数" 
+        FontSize="14" 
+        FontAttributes="Bold" 
+        Margin="0,0,0,2"/>
+
+                <!-- 泵效率 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+       ColumnSpacing="8"
+       HeightRequest="40">
+                    <Label Text="泵效率 (%):" 
+            VerticalOptions="Center" 
+            FontSize="14"/>
+                    <Entry x:Name="PumpEfficiencyEntry" 
+            Grid.Column="1"
+            Keyboard="Numeric" 
+            Placeholder="输入泵效率"
+            FontSize="14"/>
+                    <Label Text="75-85" 
+            Grid.Column="2" 
+            TextColor="Gray" 
+            VerticalOptions="Center"
+            FontSize="12"/>
+                </Grid>
+
+                <!-- 电机效率 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+       ColumnSpacing="8"
+       HeightRequest="40">
+                    <Label Text="电机效率 (%):" 
+            VerticalOptions="Center" 
+            FontSize="14"/>
+                    <Entry x:Name="MotorEfficiencyEntry" 
+            Grid.Column="1"
+            Keyboard="Numeric" 
+            Placeholder="输入电机效率"
+            FontSize="14"/>
+                    <Label Text="90-95" 
+            Grid.Column="2" 
+            TextColor="Gray" 
+            VerticalOptions="Center"
+            FontSize="12"/>
+                </Grid>
+
+                <Label Text="修正参数" 
+       FontSize="14" 
+       FontAttributes="Bold" 
+       Margin="0,0,0,2"/>
+
+                <!-- 安全系数 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+      ColumnSpacing="8"
+      HeightRequest="40">
+                    <Label Text="安全系数:" 
+           VerticalOptions="Center" 
+           FontSize="14"/>
+                    <Entry x:Name="SafetyFactorEntry" 
+           Grid.Column="1"
+           Keyboard="Numeric" 
+           Placeholder="1.0-1.5"
+           FontSize="14"/>
+                    <Label Text="1.0-1.5" 
+           Grid.Column="2" 
+           TextColor="Gray" 
+           VerticalOptions="Center"
+           FontSize="12"/>
+                </Grid>
+
+                <!-- 并联系数 -->
+                <Grid ColumnDefinitions="0.6*,*,0.4*" 
+      ColumnSpacing="8"
+      HeightRequest="40">
+                    <Label Text="并联系数:" 
+           VerticalOptions="Center" 
+           FontSize="14"/>
+                    <Entry x:Name="ParallelFactorEntry" 
+           Grid.Column="1"
+           Keyboard="Numeric" 
+           Placeholder="1-4"
+           FontSize="14"
+           />
+                    <Label Text="1-4 (整数)" 
+           Grid.Column="2" 
+           TextColor="Gray" 
+           VerticalOptions="Center"
+           FontSize="12"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+
+
+        <!-- 计算按钮 -->
+        <Button Grid.Row="3" 
+                Text="计算" 
+                BackgroundColor="#3498db" 
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="16"
+                Margin="0,5"
+                CornerRadius="10"
+                Clicked="OnCalculateClicked"/>
+        
+    </Grid>
+</ContentPage>

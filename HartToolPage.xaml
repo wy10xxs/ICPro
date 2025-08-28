@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.HartToolPage"
+             xmlns:tools="http://schemas.android.com/tools"
+             xmlns:local="clr-namespace:MauiApp2.page"
+             Title="HART手操器调试工具"
+             BackgroundColor="#F8FBFF">
+
+    <!-- 清新渐变背景 -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F0F8FF" Offset="0.0" />
+            <GradientStop Color="#E1F0FF" Offset="0.5" />
+            <GradientStop Color="#D4E9FF" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:BoolToColorConverter x:Key="BoolToColorConverter"
+                                    SelectedColor="#ADD8E6"
+                                    DefaultColor="White"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+            <!-- 标题区域 -->
+            <Label Text="HART 手操器调试工具"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#1E90FF"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10"/>
+
+            <!-- 连接状态卡片 - 优化布局和样式 -->
+            <Frame BackgroundColor="#FFFFFF" 
+                   BorderColor="#87CEFA" 
+                   CornerRadius="12"
+                   Padding="15"
+                   HasShadow="True">
+                <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                    <Label Grid.Row="0" 
+                           Text="开启蓝牙和定位后操作" 
+                           TextColor="#4682B4"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+
+                    <!-- 状态指示器 -->
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+                        <BoxView x:Name="StatusIndicator" 
+                                 WidthRequest="14" 
+                                 HeightRequest="14" 
+                                 CornerRadius="7" 
+                                 Color="LightGray"
+                                 VerticalOptions="Center"/>
+                        <Label x:Name="StatusLabel"   
+                               Grid.Column="1"  
+                               Text="未连接" 
+                               FontSize="16"
+                               TextColor="#2F4F4F"
+                               Margin="10,0,0,0"/>
+                    </Grid>
+
+                    <!-- 操作按钮 -->
+                    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button x:Name="ScanButton" 
+                                Text="扫描设备" 
+                                Grid.Column="0" 
+                                CornerRadius="8"
+                                BackgroundColor="#4169E1"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Clicked="OnScanButtonClicked"/>
+
+                        <Button x:Name="ConnectDisconnectButton" 
+                                Text="连接设备" 
+                                Grid.Column="1" 
+                                CornerRadius="8"
+                                BackgroundColor="#32CD32"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Clicked="OnConnectDisconnectButtonClicked"
+                                IsEnabled="False"/>
+                    </Grid>
+                </Grid>
+            </Frame>
+
+            <!-- 设备计数 -->
+            <Label x:Name="DeviceCountLabel" 
+                   Text="发现设备: 0" 
+                   FontSize="14"
+                   TextColor="#708090"
+                   HorizontalOptions="End"/>
+
+            <!-- 设备列表 - 简化样式和选择逻辑 -->
+            <CollectionView x:Name="DeviceListView" 
+                SelectionMode="Single"
+                SelectionChanged="OnDeviceSelected"
+                VerticalScrollBarVisibility="Never"
+                HorizontalScrollBarVisibility="Never">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="0"
+       Margin="0,5"
+       CornerRadius="10"
+       HeightRequest="70"
+       HasShadow="True"
+       BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+       IsClippedToBounds="True">
+
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="10"
+                      Padding="15">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center"
+                                         InputTransparent="True">
+                                    <Label Text="{Binding Name}" 
+                               FontAttributes="Bold"
+                               FontSize="16"
+                               TextColor="#2F4F4F"
+                               InputTransparent="True"/>
+                                    <Label Text="{Binding Id}" 
+                               FontSize="12"
+                               TextColor="#778899"
+                               InputTransparent="True"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center"
+                                         InputTransparent="True">
+                                    <Label Text="信号强度" 
+                               FontSize="10"
+                               TextColor="#708090"
+                               InputTransparent="True"/>
+                                    <Label Text="{Binding Rssi}" 
+                               FontAttributes="Bold"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               TextColor="#4169E1"
+                               InputTransparent="True"/>
+                                </VerticalStackLayout>
+
+                                <BoxView Grid.Column="2"
+                             WidthRequest="12" 
+                             HeightRequest="12" 
+                             CornerRadius="6" 
+                             BackgroundColor="{Binding StateColor}"
+                             VerticalOptions="Center"
+                             InputTransparent="True"/>
+                            </Grid>
+
+                            <!-- 最外层 Frame 响应点击 -->
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnDeviceTapped"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

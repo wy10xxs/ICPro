@@ -1,0 +1,115 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.AboutPage"
+             Title="关于应用"
+             BackgroundColor="#F9FAFB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 顶部标题 -->
+            <Label Text="关于本应用"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#2F80ED"
+                   HorizontalOptions="Center"/>
+
+            <!-- 作者信息卡片 -->
+            <Frame CornerRadius="15" BackgroundColor="White" HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image Source="author_photo.png"
+                           HeightRequest="160"
+                           WidthRequest="160"
+                           Aspect="AspectFill"
+                           BackgroundColor="Transparent"
+                          
+                           HorizontalOptions="Center"/>
+                    <Label Text="作者：Yan   from OBi"
+                           FontSize="18"
+                           FontAttributes="Italic"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 简介 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="📘 应用简介" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="本应用旨在提供工程中流体计算与工业仪表查询，涵盖多个模块，适用于技术人员及工业测量相关用户。" FontSize="16" TextColor="Black"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 系统支持 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="💻 系统支持" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="本应用采用 .NET MAUI 开发，当前支持：" FontSize="16"/>
+                    <Label Text="• Android arm64-v8a" FontSize="14"/>
+                    <Label Text="• 不支持 x86 / iOS（计划支持）" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 标准规范 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="📐 标准规范" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="• API 520/526（控制阀计算）" FontSize="14"/>
+                    <Label Text="• ISO 5167（节流装置）" FontSize="14"/>
+                    <Label Text="• IEC 60584（热电偶）" FontSize="14"/>
+                    <Label Text="• ASME B16.5/B16.47（法兰）" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 计算方法 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="🧮 计算方法" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="• 流体物性：状态方程 + 经验公式" FontSize="14"/>
+                    <Label Text="• 压损计算：Darcy-Weisbach + 伯努利" FontSize="14"/>
+                    <Label Text="• 节流装置：ISO 5167 流量算法" FontSize="14"/>
+                    <Label Text="• 控制阀：Cv/Kv 换算 + IEC 60534-8-3 噪音估算" FontSize="14"/>
+                    <Label Text="• 仪表：热电偶/电阻/液位等多标准支持" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 核心功能 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="⚙ 核心功能" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="• 一键计算工程参数" FontSize="14"/>
+                    <Label Text="• 图形化数据显示（液位/温度等）" FontSize="14"/>
+                    <Label Text="• 自动误差校正" FontSize="14"/>
+                    <Label Text="• 多标准适配工程环境" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 应用场景 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="📌 适用场景" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="• 管道系统设计" FontSize="14"/>
+                    <Label Text="• 控制阀选型" FontSize="14"/>
+                    <Label Text="• 仪表校验/调试/维护" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 未来拓展 -->
+            <Frame CornerRadius="10" BackgroundColor="White" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="🚀 未来拓展" FontSize="20" FontAttributes="Bold" TextColor="#2F80ED"/>
+                    <Label Text="• 支持超临界/低温流体" FontSize="14"/>
+                    <Label Text="• 热传导仿真、压力场模拟" FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 结束语 -->
+            <Label Text="📢 欢迎提出宝贵建议，帮助我们持续优化！" 
+                   FontSize="16" 
+                   TextColor="Gray" 
+                   FontAttributes="Italic" 
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.SignalPage"
+             Title="信号转换工具"
+             BackgroundColor="#2C3E50" >
+
+    <!-- 深科技风格渐变背景 -->
+    <!--<ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0A192F" Offset="0.0" />
+            <GradientStop Color="#1C263B" Offset="0.5" />
+            <GradientStop Color="#2C3E50" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>-->
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#CCD6F6"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="#1E2A44"/>
+            <Setter Property="TextColor" Value="#FFC107"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="Margin" Value="0,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="PlaceholderColor" Value="#8892B0"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="Padding" Value="5,10"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Color" Value="#00d2d3"/>
+        </Style>
+
+        <Style TargetType="Frame">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BackgroundColor" Value="#0A192F"/>
+            <Setter Property="BorderColor" Value="#1E3A8A"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView Padding="0,10">
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <!-- 标题 -->
+            <Label Text="信号转换工具" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="#00d2d3" 
+                   HorizontalOptions="Center"/>
+
+            <!-- 刻度类型选择 -->
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="选择刻度类型" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#00d2d3"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="5">
+                        <Button x:Name="LinearButton" Text="线性" 
+            BackgroundColor="#0D3B66" Clicked="OnScaleButtonClicked"/>
+                        <Button x:Name="SquareRootButton" Text="平方根" 
+            Grid.Column="1" BackgroundColor="#0D3B66" Clicked="OnScaleButtonClicked"/>
+                        <Button x:Name="SquareButton" Text="平方" 
+            Grid.Column="2" BackgroundColor="#0D3B66" Clicked="OnScaleButtonClicked"/>
+                        <Button x:Name="LogarithmicButton" Text="对数" 
+            Grid.Column="3" BackgroundColor="#0D3B66" Clicked="OnScaleButtonClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 关系类型 -->
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15">
+                        <Label Text="关系类型"  Grid.Column="0" FontSize="16"  FontAttributes="Bold" 
+       TextColor="#00d2d3"   VerticalOptions="Center"/>
+                        <HorizontalStackLayout Spacing="10" Grid.Column="1">
+                            <CheckBox x:Name="AscendingCheckBox" IsChecked="True" />
+                            <Label Text="递增" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10" Grid.Column="2">
+                            <CheckBox x:Name="DescendingCheckBox" IsChecked="False" />
+                            <Label Text="递减" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 信号值范围 -->
+            <Frame>
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="信号值范围" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#00d2d3"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                        <Label Text="最小" VerticalOptions="Center" HorizontalOptions="Center"/>
+                        <Entry x:Name="SignalMinEntry" Text="4" Keyboard="Numeric" Grid.Column="1" FontSize="20"/>
+                        <Label Text="最大" VerticalOptions="Center" HorizontalOptions="Center"  Grid.Column="2"/>
+                        <Entry x:Name="SignalMaxEntry" Text="20" Keyboard="Numeric" Grid.Column="3"  FontSize="20"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 工程值范围 -->
+            <Frame>
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="工程值范围" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#00d2d3"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                        <Label Text="最小" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0"/>
+                        <Entry x:Name="RangeMinEntry" Text="0" Keyboard="Numeric"  Grid.Column="1" FontSize="20"/>
+                        <Label Text="最大" VerticalOptions="Center" HorizontalOptions="Center"  Grid.Column="2"/>
+                        <Entry x:Name="RangeMaxEntry" Text="100" Keyboard="Numeric" Grid.Column="3" FontSize="20"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 输入输出卡片 -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                <!-- 信号输入 -->
+                <Frame  Padding="0,15">
+                    <VerticalStackLayout Spacing="10"   >
+                        <Label Text="信号值" 
+                               HorizontalOptions="Center" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="SignalInputEntry"  FontSize="22"  Text="12"    HorizontalTextAlignment="Center"
+                               Keyboard="Numeric" 
+                               Placeholder="请输入信号值"
+                               TextChanged="OnSignalInputChanged"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- 工程值输出 -->
+                <Frame Grid.Column="1" Padding="0,15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="工程值" 
+                               HorizontalOptions="Center" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="ResultEntry"  FontSize="22"   HorizontalTextAlignment="Center"
+                               Text="50" 
+                               Keyboard="Numeric"
+                               TextChanged="OnResultChanged"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- 工程值百分比 -->
+                <Frame Grid.Column="2"  Padding="0,15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="百分比%" 
+                               HorizontalOptions="Center" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="PersentEntry"  FontSize="22"    HorizontalTextAlignment="Center"
+                              Text="50" 
+                               Keyboard="Numeric"
+                               TextChanged="OnPercentageChanged"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- 步骤说明 -->
+            <Frame>
+                <Editor x:Name="CalculationStepsEditor" 
+                        IsReadOnly="True" 
+                        FontSize="13" 
+                        BackgroundColor="Transparent" 
+                        TextColor="#00d2d3" 
+                        AutoSize="TextChanges" 
+                        HeightRequest="120"/>
+            </Frame>
+
+           
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

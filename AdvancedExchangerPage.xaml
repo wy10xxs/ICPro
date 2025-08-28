@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.AdvancedExchangerPage"
+             Title="换热器热计算器"
+             BackgroundColor="#FFC107">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="#1E293B" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="HeightRequest" Value="36" />
+            <Setter Property="Keyboard" Value="Numeric" />
+        </Style>
+    </ContentPage.Resources>
+
+    <AbsoluteLayout>
+        <ScrollView  AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+            <VerticalStackLayout Padding="20" Spacing="16">
+            <!-- 参数输入区 -->
+            <Frame BackgroundColor="#F1F5F9" Padding="15" CornerRadius="10">
+                <Grid ColumnDefinitions="Auto,*" RowSpacing="12" ColumnSpacing="10"
+                      RowDefinitions="*,*,*,*,*,*,*,*">
+
+                    <Label Text="总传热系数 U (W/m²·K)" Grid.Row="0" Grid.Column="0"/>
+                    <Grid Grid.Row="0" Grid.Column="1" ColumnDefinitions="*,40">
+                        <Entry x:Name="UEntry" Text="1385.0"/>
+                        <Button Text="….." Clicked="OnUInfoClicked" Grid.Column="1" 
+            Background="Transparent" TextColor="Blue" WidthRequest="40"/>
+                    </Grid>
+
+                    <Label Text="换热面积 A (m²)" Grid.Row="1" Grid.Column="0"/>
+                    <Entry x:Name="AreaEntry" Grid.Row="1" Grid.Column="1" Text="5.83"/>
+
+                    <Label Text="热流体入口温度 Th_in (℃)" Grid.Row="2" Grid.Column="0"/>
+                    <Entry x:Name="ThInEntry" Grid.Row="2" Grid.Column="1" Text="85"/>
+
+                    <Label Text="冷流体入口温度 Tc_in (℃)" Grid.Row="3" Grid.Column="0"/>
+                    <Entry x:Name="TcInEntry" Grid.Row="3" Grid.Column="1" Text="35"/>
+
+                    <Label Text="热流体流量 (kg/s)" Grid.Row="4" Grid.Column="0"/>
+                    <Entry x:Name="HotFlowEntry" Grid.Row="4" Grid.Column="1" Text="1.389"/>
+
+                    <Label Text="热流体比热容 Cp (J/kg·K)" Grid.Row="5" Grid.Column="0"/>
+                    <Entry x:Name="HotCpEntry" Grid.Row="5" Grid.Column="1" Text="4180"/>
+
+                    <Label Text="冷流体流量 (kg/s)" Grid.Row="6" Grid.Column="0"/>
+                    <Entry x:Name="ColdFlowEntry" Grid.Row="6" Grid.Column="1" Text="1.111"/>
+
+                    <Label Text="冷流体比热容 Cp (J/kg·K)" Grid.Row="7" Grid.Column="0"/>
+                    <Entry x:Name="ColdCpEntry" Grid.Row="7" Grid.Column="1" Text="4180"/>
+                </Grid>
+            </Frame>
+
+            <!-- 流动方式选择 -->
+            <Frame BackgroundColor="#F1F5F9" Padding="15" CornerRadius="10">
+                <Grid ColumnDefinitions="auto,*,*" ColumnSpacing="10">
+                    <Label Text="流动方式选择" FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="10" Grid.Column="1" >
+                        <CheckBox x:Name="CounterFlowCheckBox" IsChecked="True" />
+                        <Label Text="逆流"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="2" Spacing="10">
+                        <CheckBox x:Name="ParallelFlowCheckBox"/>
+                        <Label Text="顺流"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- 计算按钮 -->
+            <Button Text="计算出口温度" x:Name="CalcButton" BackgroundColor="#2563EB"
+                    TextColor="White" HeightRequest="50" FontSize="16"
+                    Clicked="OnCalculateClicked" />
+
+            <!-- 结果区 -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="10" HasShadow="True">
+                <Label x:Name="ResultLabel" FontSize="14" TextColor="#1E293B"
+                       LineBreakMode="WordWrap" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+    
+    <Grid x:Name="UFloatPanel" BackgroundColor="#00000088" IsVisible="False"
+      AbsoluteLayout.LayoutFlags="All"
+       AbsoluteLayout.LayoutBounds="0.2,0.2,0.99,0.98"
+      Padding="10">
+
+        <Frame  CornerRadius="12" Padding="10" HasShadow="True">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <!-- 顶部标题栏 -->
+                <Grid ColumnDefinitions="*,Auto" Grid.Row="0" >
+                    <Label Text="选择总传热系数推荐值" FontSize="16" FontAttributes="Bold" TextColor="Blue"/>
+                    <Button Text="✕" Clicked="OnUCloseClicked" BackgroundColor="Transparent" TextColor="Red" Grid.Column="1"/>
+                </Grid>
+
+                <!-- 内容列表 -->
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout x:Name="UReferenceList" Spacing="6"/>
+                </ScrollView>
+
+                <!-- 底部说明 -->
+                <Label Text="点击任意项以自动填入" Grid.Row="2"
+                   FontSize="12" TextColor="Gray"
+                   HorizontalOptions="Center"/>
+            </Grid>
+        </Frame>
+
+    </Grid>
+        </AbsoluteLayout>
+</ContentPage>
