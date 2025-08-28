@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.DaohangPage"
+             BackgroundColor="#F8F9FA">
+
+    <Grid ColumnDefinitions="180,*" RowDefinitions="*">
+
+      
+        <!-- 左侧一级菜单 -->
+        <ScrollView Grid.Column="0" BackgroundColor="White"  Opacity="1">
+            <VerticalStackLayout Padding="10" Spacing="6">
+                <Button Text="流体物性" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="流体物性"/>
+                <Button Text="法兰查询" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="法兰查询"/>
+                <Button Text="管道计算" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="管道计算"/>
+                <Button Text="控制阀" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="控制阀"/>
+                <Button Text="节流装置" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="节流装置"/>
+                <Button Text="P/T仪表" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="P/T仪表"/>
+                <Button Text="PID" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="PID"/>
+                <Button Text="信号与比例" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="信号与比例"/>
+                <Button Text="泵类计算" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="泵类计算"/>
+                <Button Text="换热器" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="换热器"/>
+                <Button Text="CMES气体" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="CMES气体"/>
+                <Button Text="关于" Style="{StaticResource MenuButton}" Clicked="OnPrimaryMenuClicked" CommandParameter="关于"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 右侧二级菜单 -->
+        <ScrollView Grid.Column="1" BackgroundColor="LightGray"  Opacity="1">
+            <VerticalStackLayout Padding="20" Spacing="10">
+                <Label x:Name="ModuleTitle" FontSize="22" FontAttributes="Bold" IsVisible="False"/>
+                <VerticalStackLayout x:Name="SecondaryMenuContainer" Spacing="6"/>
+                <Label x:Name="DefaultPrompt"
+                       Text="← 请选择左侧功能模块"
+                       FontSize="18"
+                       TextColor="#9FA8DA"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       IsVisible="True"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

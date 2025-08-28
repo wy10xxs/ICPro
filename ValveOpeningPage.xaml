@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.ValveOpeningPage"
+             Title="控制阀开度计算"
+             BackgroundColor="#F8F9FA">
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- 外部统一布局容器 -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- 页面标题 -->
+        <Label Text="控制阀开度计算"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#2C3E50"
+               HorizontalOptions="Center" />
+       
+        <!-- 表单区域 -->
+        <Grid ColumnDefinitions="Auto, *"
+              RowDefinitions="*, *, *, *, *, *, *,*, *, *"
+              RowSpacing="12"
+              ColumnSpacing="10">
+
+            <!-- 每个控件一行，两列布局 -->
+
+            <!-- 阀门类型 -->
+            <Label Text="阀门类型：" Grid.Row="1" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Picker x:Name="ValveTypePicker"
+        Grid.Row="1"
+        Grid.Column="1"
+        Title="请选择阀门类型"
+        SelectedIndexChanged="ValveTypePicker_SelectedIndexChanged" />
+
+            <!-- 公称通径 Picker -->
+            <Label Text="公称通径 DN：" Grid.Row="2" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Picker x:Name="DnPicker" Grid.Row="2" Grid.Column="1"
+        Title="请选择通径"
+        SelectedIndexChanged="DnPicker_SelectedIndexChanged" />
+
+            <!-- 阀座直径 Picker -->
+            <Label Text="阀座直径 ds(mm)：" Grid.Row="3" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Picker x:Name="DsPicker" Grid.Row="3" Grid.Column="1"
+                    IsEnabled="True"
+        Title="请选择阀座直径"
+        SelectedIndexChanged="AnySelectionChanged" />
+
+            <!-- 实际 Cv 值 -->
+            <Label Text="计算 Cv：" Grid.Row="0" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Entry x:Name="CvEntry" Grid.Row="0" Grid.Column="1" Placeholder="例如 12.5" Keyboard="Numeric" />
+
+            <!-- 额定 Cv -->
+            <Label Text="额定 Cvₙ：" Grid.Row="5" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Entry x:Name="CvRatedEntry" Grid.Row="5" Grid.Column="1" Placeholder="例如 50" Keyboard="Numeric" />
+
+            <!-- 流量特性 Picker -->
+            <Label Text="流量特性：" Grid.Row="4" Grid.Column="0" VerticalTextAlignment="Center" />
+            <Picker x:Name="CharacteristicPicker" Grid.Row="4" Grid.Column="1"
+        Title="请选择流量特性"
+        SelectedIndexChanged="AnySelectionChanged">
+                <Picker.Items>
+                    <x:String>等百分比</x:String>
+                    <x:String>线性</x:String>
+                </Picker.Items>
+            </Picker>
+
+
+            <!-- 可调比 -->
+            <Label Text="可调比 R：" Grid.Row="6" Grid.Column="0" VerticalTextAlignment="Center"  />
+            <Entry x:Name="RangeabilityEntry" Grid.Row="6" Grid.Column="1" Placeholder="例如 50" Keyboard="Numeric"   Text="30"/>
+
+            <Label   Grid.Row="7" Grid.Column="0"  Grid.ColumnSpan="2"  Text="额定 Cvₙ，可调比 R由阀门类型决定，具体可从制造商获取。计算结果开度M应：10%≤M≤90%，否则不符合"  VerticalTextAlignment="Start"  TextColor="Blue" />
+
+            <!-- 计算按钮 -->
+            <Button Text="计算开度百分比"
+         x:Name="CalculateButton"
+         Clicked="OnCalculateClicked"
+          Grid.Row="8" Grid.Column="0"  Grid.ColumnSpan="2"
+         BackgroundColor="#007ACC"
+         TextColor="White"
+         CornerRadius="12"
+         FontSize="18"
+         HeightRequest="50"
+         HorizontalOptions="Fill" />
+
+            <!-- 结果区域 -->
+            <Frame x:Name="ResultFrame"
+        IsVisible="False"
+         Grid.Row="9" Grid.Column="0"  Grid.ColumnSpan="2"
+        BackgroundColor="#E8F5E9"
+        BorderColor="#2ECC71"
+        CornerRadius="10"
+        Padding="15">
+
+                <VerticalStackLayout>
+                    <Label Text="计算结果：" FontAttributes="Bold" FontSize="16" TextColor="#2E7D32" />
+                    <Label x:Name="OpeningResultLabel" FontSize="22" FontAttributes="Bold" TextColor="Black" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+        
+
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

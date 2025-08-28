@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.CvPage"
+             Title="Cv/Kv Calculator"
+             BackgroundColor="#96dcf0">
+
+    <ContentPage.Resources>
+        <Style x:Key="FluidButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="BorderWidth" Value="1"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#F0F8FF"/>
+                                <Setter Property="TextColor" Value="black"/>
+                                <Setter Property="BorderColor" Value="#E0E0E0"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#007AFF"/>
+                                <Setter Property="TextColor" Value="White"/>
+                                <Setter Property="BorderColor" Value="#007AFF"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardFrameStyle" TargetType="Frame">
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="HasShadow" Value="False"/>
+            <Setter Property="BorderColor" Value="#E0E0E0"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+     
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="15">
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Button x:Name="WaterButton" Text="液体" Clicked="OnFluidTypeSelected" Style="{StaticResource FluidButtonStyle}" Grid.Column="0"/>
+                <Button x:Name="SteamButton" Text="蒸汽" Clicked="OnFluidTypeSelected" Style="{StaticResource FluidButtonStyle}" Grid.Column="1"/>
+                <Button x:Name="GasButton" Text="气体" Clicked="OnFluidTypeSelected" Style="{StaticResource FluidButtonStyle}" Grid.Column="2"/>
+            </Grid>
+
+       
+               
+                    <Frame   HeightRequest="200"
+                             CornerRadius="10"
+                             BackgroundColor="#F0F8FF"
+                             Padding="10" x:Name="s1" >
+                        <ScrollView>
+                        <Label x:Name="ResultLabel"
+                   FontSize="16"
+                   TextColor="Black"
+                   LineBreakMode="WordWrap"
+                   VerticalOptions="Start"
+                   HorizontalOptions="Fill"
+                   VerticalTextAlignment="Start" />
+                        </ScrollView>
+            </Frame >
+
+            <Frame   HeightRequest="200"
+         CornerRadius="10"
+         BackgroundColor="#F0F8FF"
+                             Padding="10"  x:Name="s2">
+                        <!-- 公式展示 -->
+                        <Image x:Name="FormulaImage"    VerticalOptions="Start" HorizontalOptions="Start"/>
+            </Frame >
+ 
+         
+
+            <Frame x:Name="WaterParamsCard" IsVisible="True" Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="参数输入 (液体)" FontSize="16" FontAttributes="Bold"/>
+                    <Grid RowDefinitions="*,*,*,*,*"        ColumnDefinitions="Auto,2*,*" ColumnSpacing="10" RowSpacing="8" VerticalOptions="Center">
+                        <Label Grid.Row="0" Grid.Column="0" Text="体积流量 (Qw)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" x:Name="Qw"/>
+                        <Label Grid.Row="0" Grid.Column="2" Text="m³/h" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="上游压力 (P1)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" x:Name="P1"/>
+                        <Label Grid.Row="1" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="下游压力 (P2)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" x:Name="P2"/>
+                        <Label Grid.Row="2" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="流体密度 (ρ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="3" Grid.Column="1" x:Name="ρ"/>
+                        <Label Grid.Row="3" Grid.Column="2" Text="kg/m³" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="入口温度 (T)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="4" Grid.Column="1" x:Name="T"/>
+                        <Label Grid.Row="4" Grid.Column="2" Text="℃" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Label Text="汽蚀修正计算" VerticalOptions="Center" FontSize="14"/>
+                        <CheckBox x:Name="CorrectionCheckBox" IsChecked="False"/>
+                    </HorizontalStackLayout>
+
+                    <Grid x:Name="WaterCorrectionGrid" IsVisible="{Binding Source={x:Reference CorrectionCheckBox}, Path=IsChecked}"
+                         RowDefinitions="*,*,*"      ColumnDefinitions="Auto,2*,*" ColumnSpacing="10" RowSpacing="8" VerticalOptions="Center">
+                        <Label Grid.Row="0" Grid.Column="0" Text="压力恢复系数 (FL)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" x:Name="FL"/>
+                        <Button Grid.Row="0" Grid.Column="2" VerticalOptions="Center"   Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked" x:Name="ValveOptionButton"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="饱和蒸汽压 (Pv)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" x:Name="P"/>
+                        <Label Grid.Row="1" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="临界压力 (Pc)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" x:Name="Pc"/>
+                        <Label Grid.Row="2" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame x:Name="SteamParamsCard" IsVisible="False" Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="参数输入 (蒸汽)" FontSize="16" FontAttributes="Bold"/>
+                    <Grid   RowDefinitions="*,*,*,*,*,*,*" ColumnDefinitions="Auto, 2*, *" ColumnSpacing="10" RowSpacing="8" VerticalOptions="Center">
+                        <Label Grid.Row="0" Grid.Column="0" Text="质量流量 (ms)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" x:Name="ms"/>
+                        <Label Grid.Row="0" Grid.Column="2" Text="kg/h" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="上游压力 (P1)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" x:Name="P1_Steam"/>
+                        <Label Grid.Row="1" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="下游压力 (P2)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" x:Name="P2_Steam"/>
+                        <Label Grid.Row="2" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="流体密度 (ρ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="3" Grid.Column="1" x:Name="ρ_Steam"/>
+                        <Label Grid.Row="3" Grid.Column="2" Text="kg/m³" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="压差比系数 (xT)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="4" Grid.Column="1" x:Name="xT"/>
+                        <Button Grid.Row="4" Grid.Column="2" VerticalOptions="Center"   Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked" />
+
+                        <Label Grid.Row="5" Grid.Column="0" Text="绝热指数 (γ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="5" Grid.Column="1" x:Name="γγ" TextChanged="TextChangedFunction"/>
+                        <Button Grid.Row="5" Grid.Column="2" VerticalOptions="Center"   Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnConditionClicked"/>
+
+                        <Label Grid.Row="6" Grid.Column="0" Text="比热比系数 (Fγ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="6" Grid.Column="1" x:Name="Fy" IsReadOnly="True"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame x:Name="GasParamsCard" IsVisible="False" Style="{StaticResource CardFrameStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="参数输入 (气体)" FontSize="16" FontAttributes="Bold"/>
+                    <Grid RowDefinitions="*,*,*,*,*,*,*"    ColumnDefinitions="Auto, 2*, *" ColumnSpacing="10" RowSpacing="8" VerticalOptions="Center">
+                        <Label Grid.Row="0" Grid.Column="0" Text="体积流量 (Qa)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" x:Name="Qa"/>
+                        <Label Grid.Row="0" Grid.Column="2" Text="Nm³/h" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="入口温度 (T)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" x:Name="T_Gas"/>
+                        <Label Grid.Row="1" Grid.Column="2" Text="℃" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="上游压力 (P1)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" x:Name="P1_Gas"/>
+                        <Label Grid.Row="2" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="下游压力 (P2)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="3" Grid.Column="1" x:Name="P2_Gas"/>
+                        <Label Grid.Row="3" Grid.Column="2" Text="kPa(a)" VerticalOptions="Center"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Text="压差比系数 (xT)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="4" Grid.Column="1" x:Name="xT_Gas"/>
+                        <Button Grid.Row="4" Grid.Column="2" VerticalOptions="Center"   Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnValveOptionClicked" />
+
+                        <Label Grid.Row="5" Grid.Column="0" Text="绝热指数 (γ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="5" Grid.Column="1" x:Name="γγ_Gas" TextChanged="TextChangedFunction"/>
+                        <Button Grid.Row="5" Grid.Column="2" VerticalOptions="Center"    Text="..."  Background="Transparent"  TextColor="Black"  HorizontalOptions="Start"  Clicked="OnConditionClicked" />
+
+                        <Label Grid.Row="6" Grid.Column="0" Text="比热比系数 (Fγ)" VerticalOptions="Center"/>
+                        <Entry Grid.Row="6" Grid.Column="1" x:Name="Fy_Gas" IsReadOnly="True"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="计算 Cv / Kv" Clicked="OnCalculateClicked" HeightRequest="50" CornerRadius="12" FontSize="18" FontAttributes="Bold" BackgroundColor="#007AFF" TextColor="White"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.ResistorPage"
+             Title="电阻色环识别计算"
+             BackgroundColor="#f5f9ff">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- 标题区域 -->
+            <Frame CornerRadius="15"
+                   BackgroundColor="#4a6fa5"
+                   Padding="15"
+                   BorderColor="#3a5a80"
+                   HorizontalOptions="Fill">
+                <Label Text="电阻色环计算器" 
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+            </Frame>
+
+            <!-- 环数选择 -->
+            <Frame CornerRadius="15" 
+                   BackgroundColor="White"
+                   Padding="15"
+                   BorderColor="#e0e6ed"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="选择色环数量：" 
+                           FontSize="16"  Margin="20,0,0,0"
+                           TextColor="#2c3e50"
+                           HorizontalOptions="Start"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                        <Button x:Name="Btn3Band" Text="3环" 
+                                CommandParameter="3"
+                                Clicked="OnBandButtonClicked"
+                                BackgroundColor="#3498db"
+                                TextColor="White"
+                                CornerRadius="8"
+                                FontSize="14"/>
+                        <Button x:Name="Btn4Band" Text="4环" 
+                                CommandParameter="4"
+                                Clicked="OnBandButtonClicked"
+                                BackgroundColor="#3498db"
+                                TextColor="White"
+                                CornerRadius="8"
+                                FontSize="14"/>
+                        <Button x:Name="Btn5Band" Text="5环" 
+                                CommandParameter="5"
+                                Clicked="OnBandButtonClicked"
+                                BackgroundColor="#3498db"
+                                TextColor="White"
+                                CornerRadius="8"
+                                FontSize="14"/>
+                        <Button x:Name="Btn6Band" Text="6环" 
+                                CommandParameter="6"
+                                Clicked="OnBandButtonClicked"
+                                BackgroundColor="#3498db"
+                                TextColor="White"
+                                CornerRadius="8"
+                                FontSize="14"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 电阻绘图区域 -->
+            <Frame CornerRadius="15" 
+                   BackgroundColor="White"
+                   Padding="20"
+                   HorizontalOptions="Center"
+                   BorderColor="#e0e6ed"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="电阻示意图" 
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#4a6fa5"
+                           HorizontalOptions="Center"/>
+
+                    <Grid HeightRequest="120" 
+                          WidthRequest="320"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center">
+
+                        <!-- 左引脚 -->
+                        <BoxView WidthRequest="40" HeightRequest="6" BackgroundColor="#7d8da7"
+                                 HorizontalOptions="Start" VerticalOptions="Center" />
+
+                        <!-- 电阻主体 -->
+                        <BoxView BackgroundColor="#e0c9a6" 
+                                 WidthRequest="240" 
+                                 HeightRequest="50"
+                                 CornerRadius="5"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center" />
+
+                        <!-- 色环区域 -->
+                        <Grid x:Name="ColorBandsLayout"
+                              Margin="20,0"
+                              ColumnSpacing="5" 
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              ColumnDefinitions="auto,auto,auto,auto,auto,auto">
+                            <!-- 色环通过后端动态添加 -->
+                        </Grid>
+
+                        <!-- 右引脚 -->
+                        <BoxView WidthRequest="40" HeightRequest="6" BackgroundColor="#7d8da7"
+                                 HorizontalOptions="End" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- 色环含义说明 -->
+                    <Grid x:Name="BandMeaningGrid"
+                          ColumnDefinitions="auto,auto,auto,auto,auto,auto"
+                          HorizontalOptions="Center"
+                          Margin="15,10,0,0">
+                        <!-- 含义标签将通过后端动态添加 -->
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 颜色选择区域（修复弹出问题） -->
+            <Frame x:Name="ColorPickerFrame"
+                   CornerRadius="15" 
+                   BackgroundColor="White"
+                   Padding="15"
+                   BorderColor="#e0e6ed"
+                   HasShadow="True"
+                   IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="选择颜色" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#4a6fa5"
+                           HorizontalOptions="Center"/>
+
+                    <!-- 增加高度确保所有按钮可见 -->
+                    <ScrollView HeightRequest="180">
+                        <Grid x:Name="ColorPickerGrid"
+                              ColumnDefinitions="*,*,*,*,*"
+                              RowDefinitions="auto,auto,auto,auto"
+                              RowSpacing="10"
+                              ColumnSpacing="10">
+                            <!-- 颜色选择按钮将通过后端动态添加 -->
+                        </Grid>
+                    </ScrollView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 计算结果卡片 -->
+            <Frame CornerRadius="15" 
+                   BackgroundColor="#4a6fa5"
+                   Padding="20"
+                   HorizontalOptions="Fill"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="计算结果" 
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="ResultLabel"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           Text="请选择色环颜色"
+                           Margin="0,5,0,10"/>
+
+                    <Label x:Name="ToleranceLabel"
+                           FontSize="16"
+                           TextColor="#d7e3fc"
+                           HorizontalOptions="Center"
+                           Text=""
+                           Margin="0,0,0,5"/>
+
+                    <Label x:Name="PpmLabel"
+                           FontSize="16"
+                           TextColor="#d7e3fc"
+                           HorizontalOptions="Center"
+                           Text=""/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 使用说明 -->
+            <Frame CornerRadius="15" 
+                   BackgroundColor="White"
+                   Padding="15"
+                   BorderColor="#e0e6ed"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="使用说明" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#4a6fa5"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="1. 选择色环数量（3-6环）&#10;2. 点击电阻上的色环选择颜色&#10;3. 计算结果将自动显示"
+                           FontSize="14"
+                           TextColor="#5a6b82"
+                           LineHeight="1.5"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

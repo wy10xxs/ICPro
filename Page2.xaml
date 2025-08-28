@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.Page2"
+             Title="混合气体物性计算"
+             BackgroundColor="#F8F9FA">
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric"/>
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <!-- 输入参数区 -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10">
+                <Label Text="温度 (°C):" Grid.Row="0" Grid.Column="0"/>
+                <Entry x:Name="TemperatureEntry" Grid.Row="0" Grid.Column="1" Keyboard="Numeric"/>
+                <Label Text="压力 (MPa):" Grid.Row="1" Grid.Column="0"/>
+                <Entry x:Name="PressureEntry" Grid.Row="1" Grid.Column="1" Keyboard="Numeric"/>
+                <Label Text="相对湿度 (%):" Grid.Row="2" Grid.Column="0"/>
+                <Entry x:Name="HumidityEntry" Grid.Row="2" Grid.Column="1" Keyboard="Numeric"/>
+            </Grid>
+            <!-- 气体组分输入 -->
+            <Label Text="气体组分设置（体积分数%）"   />
+            <CollectionView x:Name="GasListView" 
+                            ItemsSource="{Binding Gases}"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10,0,10,0" ColumnDefinitions="40,*,80" ColumnSpacing="10">
+                            <Label Text="{Binding Index}" Grid.Column="0" VerticalOptions="Center"/>
+                            <Label Text="{Binding Name1}" Grid.Column="1" VerticalOptions="Center"/>
+                            <!-- 体积分数输入，采用双向绑定 -->
+                            <Entry Text="{Binding Volume, Mode=TwoWay}" 
+                                   Grid.Column="2"
+                                   Keyboard="Numeric"
+                                   HorizontalTextAlignment="End"
+                                   Placeholder="0-100"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <!-- 操作按钮 -->
+            <Button Text="开始计算" 
+                    Clicked="OnCalculateClicked"
+                    BackgroundColor="#007AFF"
+                    TextColor="White"
+                    CornerRadius="8"/>
+            <!-- 计算结果显示 -->
+            <Border Padding="15" Background="White"  StrokeThickness="2"  Stroke="LightGrey"  >
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+              ColumnSpacing="10" RowSpacing="10">
+                    <Label Text="混合密度 (kg/m³):" Grid.Row="0" Grid.Column="0"/>
+                    <Label x:Name="DensityLabel" Grid.Row="0" Grid.Column="1"/>
+                    <Label Text="混合粘度 (mPa·s):" Grid.Row="1" Grid.Column="0"/>
+                    <Label x:Name="ViscosityLabel" Grid.Row="1" Grid.Column="1"/>
+                    <Label Text="等熵指数:" Grid.Row="2" Grid.Column="0"/>
+                    <Label x:Name="IsentropicLabel" Grid.Row="2" Grid.Column="1"/>
+                    <Label Text="压缩因子:" Grid.Row="3" Grid.Column="0"/>
+                    <Label x:Name="CompressibilityLabel" Grid.Row="3" Grid.Column="1"/>
+                    <!-- 新增属性 -->
+     
+                    <Label Text="比焓 (J/kg):"    FontSize="Small" Grid.Row="4"   Grid.Column="0"/>
+                    <Label x:Name="EnthalpyLabel" FontSize="Small" Grid.Row="4"  Grid.Column="1"/>
+                    <Label Text="比熵 (J/kg·K):"    FontSize="Small" Grid.Row="5"  Grid.Column="0"/>
+                    <Label x:Name="EntropyLabel" FontSize="Small" Grid.Row="5" Grid.Column="1"/>
+                    <Label Text="分子量 (kg/mol):"    FontSize="Small" Grid.Row="6"   Grid.Column="0"/>
+                    <Label x:Name="MolecularWeightLabel" FontSize="Small" Grid.Row="6"  Grid.Column="1"/>
+                    <Label Text="气体常数 (J/kg·K):"    FontSize="Small" Grid.Row="7"   Grid.Column="0"/>
+                    <Label x:Name="GasConstantLabel" FontSize="Small" Grid.Row="7" Grid.Column="1"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

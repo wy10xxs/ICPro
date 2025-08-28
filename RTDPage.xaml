@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.page.RTDPage"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <!-- 背景层 -->
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0D47A1" Offset="0"/>
+                    <GradientStop Color="#1976D2" Offset="0.5"/>
+                    <GradientStop Color="#42A5F5" Offset="1"/>
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- 小球动画层 -->
+        <!-- 修改XAML增加触摸区域 -->
+        <AbsoluteLayout x:Name="BubbleLayer" ZIndex="1"
+                BackgroundColor="Transparent"
+                InputTransparent="False"
+                Margin="0"
+                Padding="0">
+        </AbsoluteLayout>
+
+        <!-- 顶部计算面板 -->
+        <Frame  x:Name="CalculatorPanel"
+               IsVisible="False"
+                BackgroundColor="#1E1E2E"
+               BorderColor="#FFC107"
+               CornerRadius="20"
+               Margin="20"
+               Padding="20"
+               VerticalOptions="Center"
+               HorizontalOptions="Fill"
+               ZIndex="2">
+            <VerticalStackLayout Spacing="5">
+
+                <!-- 双行输入区域：温度/电阻互查 -->
+                <Grid RowDefinitions="*,*,*,*" ColumnDefinitions="*,*,Auto" RowSpacing="10" ColumnSpacing="10"  x:Name="Jisuan"   >
+
+                    <Label x:Name="SensorTitle" FontAttributes="Bold" FontSize="20"  TextColor="White"/>
+                    <Button Text="×" BackgroundColor="Transparent" TextColor="White"
+         WidthRequest="40" HeightRequest="40" FontSize="16"
+         CornerRadius="20" Clicked="OnClosePanel" Grid.Column="2"/>
+
+                    <!-- 第二行：输入温度 -->
+                    <Label x:Name="InputLabel" Grid.Row="1" Grid.Column="0"
+           Text="温度范围：-200°C ~ 850°C"
+           FontSize="13" TextColor="DodgerBlue" VerticalOptions="Center"/>
+
+                    <Frame  Grid.Row="1" Grid.Column="1" BorderColor="#B0BEC5" CornerRadius="6" Padding="0">
+                        <Entry x:Name="InputEntry" FontSize="18"  TextColor="Red"
+               Keyboard="Numeric"
+               HorizontalTextAlignment="Center"
+               Placeholder="输入温度"
+               TextChanged="OnInputChanged"
+                               Focused="OnInputEntryFocused"/>
+                    </Frame>
+
+                    <Label Grid.Row="1" Grid.Column="2" Text="°C"
+           FontSize="16" VerticalOptions="Center"  TextColor="White"/>
+
+
+
+                    <!-- 第三行：输出电阻 -->
+                    <Label x:Name="OutputLabel" Grid.Row="2" Grid.Column="0"
+           Text="电阻范围：18Ω ~ 390Ω"   VerticalOptions="Center"
+           FontSize="13" TextColor="DodgerBlue"/>
+
+                    <Frame Grid.Row="2" Grid.Column="1" BorderColor="#B0BEC5" CornerRadius="6" Padding="0">
+                        <Entry x:Name="OutputEntry"
+       FontSize="18"
+       Keyboard="Numeric"
+       ClassId="NoUnderline"
+        TextColor="DodgerBlue"                      
+       BackgroundColor="Transparent"
+       HorizontalTextAlignment="Center"
+       Placeholder="输入电阻/电压"
+       TextChanged="OnOutputChanged"
+       Focused="OnOutputEntryFocused" />
+                    </Frame>
+
+                    <Label Grid.Row="2" Grid.Column="2" Text="Ω"
+           FontSize="16" VerticalOptions="Center"   TextColor="White"   x:Name="unitΩ"/>
+
+                    <!-- 第四行：冷端温度补偿（仅热电偶，且根据焦点状态显示/隐藏） -->
+                    <Label x:Name="BuchangLabel" Grid.Row="3" Grid.Column="0"
+           Text="冷端温度：0° ~ 60°C"
+           FontSize="13" TextColor="DodgerBlue" VerticalOptions="Center"
+           IsVisible="False"/>
+                    <Frame Grid.Row="3" Grid.Column="1" BorderColor="#B0BEC5" CornerRadius="6" Padding="0" IsVisible="False" x:Name="BuchangFrame"   HeightRequest="40"         >
+                        <Entry x:Name="BuchangEntry"
+               FontSize="18"
+               Keyboard="Numeric"
+               ClassId="NoUnderline"
+               TextColor="DodgerBlue"
+               BackgroundColor="Transparent"
+               HorizontalTextAlignment="Center"
+               Placeholder="0"
+                    
+               TextChanged="OnBuchangChanged"/>
+                    </Frame>
+                    <Label Grid.Row="3" Grid.Column="2" Text="°C"
+           FontSize="16" VerticalOptions="Center" TextColor="White" IsVisible="False" x:Name="BuchangUnit"/>
+                </Grid>
+ 
+
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

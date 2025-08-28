@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.Page3"  
+             xmlns:controls="clr-namespace:MauiApp2.Controls"
+             Title="管道规格参数"
+             BackgroundColor="#F5F5F5">
+
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+            <!-- 上半部分：图纸展示 -->
+
+                <Grid Padding="0" BackgroundColor="White"  x:Name="tuzhi" MinimumHeightRequest="309" >
+                    <!-- 技术图纸容器 -->
+                    <Image x:Name="FlangeImage"  Aspect="AspectFit"       HorizontalOptions="Center" VerticalOptions="Center"   Source="pipe.png"  />
+
+                    <!-- 图纸参数标注 -->
+                    <AbsoluteLayout HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        WidthRequest="{Binding Source={x:Reference FlangeImage}, Path=Width}"
+                        HeightRequest="{Binding Source={x:Reference FlangeImage}, Path=Height}">
+                        <Label Text="ee" x:Name="ee" Rotation="0" FontSize="12"
+                           AbsoluteLayout.LayoutBounds="0.82,0.64,AutoSize,AutoSize"
+                           AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="k" x:Name="k" FontSize="12" AbsoluteLayout.LayoutBounds="0.465,0.85,AutoSize,AutoSize"   AbsoluteLayout.LayoutFlags="PositionProportional" />
+                        <Label Text="j" x:Name="j"  FontSize="12"  AbsoluteLayout.LayoutBounds="0.18,0.25,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="jp" x:Name="jp" FontSize="12" AbsoluteLayout.LayoutBounds="0.465,0.125,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="dis" x:Name="dis1" FontSize="16" AbsoluteLayout.LayoutBounds="0.02,0.01,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="pk" x:Name="pk" FontSize="12" AbsoluteLayout.LayoutBounds="0.05,0.98,AutoSize,AutoSize" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        
+                    </AbsoluteLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="2*,*"  ColumnSpacing="0" x:Name="ParamsGrid0">
+                    <controls:MyComboBox   x:Name="standerBox" Placeholder=""   DropdownHeight="140"/>
+                    <controls:MyComboBox   x:Name="MetypeBox"    Grid.Column="1"  Placeholder=""   DropdownHeight="140"/>
+                </Grid>
+                    <!-- 表头区 -->
+                <Grid ColumnDefinitions="*,*,*"  ColumnSpacing="0"  x:Name="HeaderGrid">
+                    <Border   Stroke="LightGray" HeightRequest="40" HorizontalOptions="Fill" VerticalOptions="Fill"   x:Name="Bxl"  Grid.Column="0">
+                        <Label Text="系列"   FontSize="14"  HorizontalOptions="Center"  VerticalOptions="Center"  x:Name="Lxl"/>
+                </Border>
+
+                    <Border   Stroke="LightGray"  Grid.Column="1"  HeightRequest="40">
+                    <Label   Text="Size"  FontSize="14"/>
+                </Border>
+
+                    <Border   Stroke="LightGray" Padding="0,0" Grid.Column="2" HeightRequest="40">
+                    <Label Text="Schedule" FontSize="14"  TextColor="#444444"/>
+                </Border>
+
+             
+            </Grid>
+                
+                <!-- 参数选择区 -->
+                <Grid ColumnDefinitions="*,*,*"  ColumnSpacing="0"  x:Name="ParamsGrid">
+                    <controls:MyComboBox Grid.Column="1"  x:Name="sizeBox" Placeholder=""  DropdownHeight="280"/>
+                    <controls:MyComboBox Grid.Column="0" x:Name="xilieBox" Placeholder=""    DropdownHeight="120" />
+                    <controls:MyComboBox Grid.Column="2" x:Name="schBox" Placeholder=""     DropdownHeight="280" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    <ActivityIndicator
+  x:Name="loader"
+  IsVisible="False"
+  IsRunning="False"
+  HorizontalOptions="Center"
+  VerticalOptions="Center"
+  Color="DarkGray"
+  WidthRequest="48"
+  HeightRequest="48" />
+    </Grid>
+    <!-- 全局样式 -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Picker样式 -->
+            <Style TargetType="Picker">
+                <Setter Property="HorizontalOptions" Value="Fill"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="TextColor" Value="#333333"/>
+                <Setter Property="TitleColor" Value="#666666"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="FontFamily" Value="Roboto-Medium"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            </Style>
+
+            <!-- 标签样式 -->
+            <Style TargetType="Label">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="HorizontalOptions" Value="Center"/>
+            </Style>
+
+
+
+            <!-- 边框样式 -->
+            <Style TargetType="Border">
+                <Setter Property="Stroke" Value="#E0E0E0"/>
+                <Setter Property="StrokeThickness" Value="0.6"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.page.QueryPage"
+    BackgroundColor="#FAFAFA"
+    Title="流体物性查询">
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- 整页分两行：3* / 1* -->
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*"   RowSpacing="20">
+
+        <!-- ========== 下部：输入区  -->
+
+        <VerticalStackLayout Spacing="15"  Grid.Row="0" Padding="20"   VerticalOptions="Fill">
+            <!-- 流体选择 + 语言切换 -->
+            <Grid ColumnDefinitions="*,4*,*" ColumnSpacing="12">
+                <Label Text="▣" FontSize="16" TextColor="#1A237E" VerticalOptions="Center"/>
+                <Picker x:Name="FluidPicker"
+                            Title="选择流体类型"
+                            FontSize="16"
+                            TextColor="#1A237E"
+                            TitleColor="#9FA8DA"
+                            HorizontalOptions="Fill"
+                            Grid.Column="1"/>
+                <Label Text="▼"  Grid.Column="2"  FontSize="16" TextColor="#1A237E" VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- 温度 + 压力 统一在一行，用 Grid 排列 -->
+            <Grid ColumnDefinitions="*,4*,*" ColumnSpacing="12" VerticalOptions="Center">
+                <!-- 温度 -->
+                <Label Text="🌡️" FontSize="14" TextColor="#1A237E" VerticalOptions="Center"/>
+                <Entry x:Name="TemperatureEntry"
+                           Placeholder="输入温度值"
+                           FontSize="16"
+                           Keyboard="Numeric"
+                           TextColor="#1A237E"
+                           PlaceholderColor="#9FA8DA"
+                           ClearButtonVisibility="WhileEditing"
+                           BackgroundColor="Transparent"
+                           Grid.Column="1"/>
+                <Label Text="°C" FontSize="14" TextColor="#7986CB" VerticalOptions="Center" Grid.Column="2"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,4*,*" ColumnSpacing="12" VerticalOptions="Center">
+                <!-- 压力 -->
+                <Label Text="⚡" FontSize="14" TextColor="#1A237E" VerticalOptions="Center" Grid.Column="0"/>
+                <Entry x:Name="PressureEntry"
+           Placeholder="输入压力值"
+           FontSize="16"
+           Keyboard="Numeric"
+           TextColor="#1A237E"
+           PlaceholderColor="#9FA8DA"
+           ClearButtonVisibility="WhileEditing"
+           BackgroundColor="Transparent"
+           Grid.Column="1"/>
+                <Label Text="MPa(a)" FontSize="14" TextColor="#7986CB" VerticalOptions="Center" Grid.Column="2"/>
+            </Grid>
+            <!-- 查询按钮 -->
+            <Button Text="开始计算"
+                        Clicked="OnQueryClicked"
+                        BackgroundColor="#1A237E"
+                        TextColor="White"
+                        FontSize="16"
+                        CornerRadius="14"
+                        HeightRequest="40"
+                        HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+
+        <!-- ========== 上部：结果展示区 ==== -->
+
+            <!-- 只让这里能滚动 -->
+        <ScrollView     Grid.Row="1"  Padding="20,0"  VerticalOptions="Fill">
+                <VerticalStackLayout x:Name="ResultLayout" Spacing="8" />
+            </ScrollView>
+    
+    </Grid>
+</ContentPage>

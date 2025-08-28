@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.Page4"  
+             xmlns:controls="clr-namespace:MauiApp2.Controls"
+             Title="ASME B16.5 法兰参数"
+             BackgroundColor="#F5F5F5">
+    
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="0">
+                <!-- 上半部分：图纸展示 -->
+
+                <Grid Padding="0" BackgroundColor="White"  x:Name="tuzhi" MinimumHeightRequest="309">
+                    <!-- 技术图纸容器 -->
+                    <Image x:Name="FlangeImage"  Aspect="AspectFit"       HorizontalOptions="Center" VerticalOptions="Center"   />
+
+                    <!-- 图纸参数标注 -->
+                    <AbsoluteLayout HorizontalOptions="Center"   x:Name="StaticOverlay"
+                        VerticalOptions="Center"
+                        WidthRequest="{Binding Source={x:Reference FlangeImage}, Path=Width}"
+                        HeightRequest="{Binding Source={x:Reference FlangeImage}, Path=Height}">
+                        <Label Text="" x:Name="ee"
+                           Rotation="0"
+                           FontSize="12"
+                           AbsoluteLayout.LayoutBounds="0.68,0.49,AutoSize,AutoSize"
+                           AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="k"
+                               TextColor="Black"   FontSize="12"
+                               AbsoluteLayout.LayoutBounds="0.43,0.89,AutoSize,AutoSize"   AbsoluteLayout.LayoutFlags="PositionProportional" />
+                        <Label Text="" x:Name="j"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.83,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="jp"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.765,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="La"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.17,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="a"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.118,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="b"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.2,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="d"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.27,0.35,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="Di"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.25,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="sothDi"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.245,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="deep"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.41,0.58,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="g"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.82,0.665,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="h"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.9,0.6,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="hh"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.93,0.5,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="i"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.988,0.56,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="m"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.02,0.71,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="mm"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.99,0.265,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="mk"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.792,0.368,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="mp"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.69,0.33,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="L"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.43,0.96,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="o"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.11,0.48,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="r"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.12,0.53,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="dis1"
+FontSize="16"
+AbsoluteLayout.LayoutBounds="0.02,0.01,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="pk"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.825,0.27,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="pd"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.7,0.18,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <Label Text="" x:Name="pg"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.985,0.1,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+
+
+                    </AbsoluteLayout>
+                    <!-- 国标动态标注 -->
+                    <AbsoluteLayout x:Name="DynamicOverlay"
+                  IsVisible="False"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  WidthRequest="{Binding Source={x:Reference FlangeImage}, Path=Width}"
+                  HeightRequest="{Binding Source={x:Reference FlangeImage}, Path=Height}">
+                      
+                    </AbsoluteLayout>
+                </Grid>
+                <AbsoluteLayout Background="White">
+                    <Label Text="" x:Name="dis"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.02,0.99,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                    <Label Text="" x:Name="ResultLabel"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.02,0.99,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                    <Label Text="" x:Name="dis2"
+FontSize="12"
+AbsoluteLayout.LayoutBounds="0.89,0.99,AutoSize,AutoSize"
+AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                </AbsoluteLayout>
+                <!-- 标准及法兰类型选择区 -->
+                <Grid ColumnDefinitions="*,*"  ColumnSpacing="0">
+                    <controls:MyComboBox Grid.Column="0"   x:Name="stander"  Placeholder="标准选择"   DropdownHeight="150"  />
+                    <controls:MyComboBox Grid.Column="1"   x:Name="fltype"  Placeholder="类型选择"  DropdownHeight="210" />
+                </Grid>
+
+                <!-- —— 法兰：4 列 Header & Picker —— -->
+                <Grid x:Name="HeaderGrid"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="0">
+                    <Border Stroke="LightGray" HeightRequest="40"  x:Name="l00" Background="#0596f9">
+                        <Label Text="Size"   FontSize="14"  x:Name="l01"/>
+                    </Border>
+                    <Border Grid.Column="1" Stroke="LightGray" Background="#0596f9">
+                        <Label Text="Class"  FontSize="14"  x:Name="l10"  />
+                    </Border>
+                    <Border Grid.Column="2" Stroke="LightGray" Background="#0596f9">
+                        <Label Text="Face"   FontSize="14" />
+                    </Border>
+                    <Border Grid.Column="3" Stroke="LightGray" Background="#0596f9">
+                        <Label Text="Sch"    FontSize="14" />
+                    </Border>
+                </Grid>
+                <Grid x:Name="ParamsGrid"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="0">
+                    <controls:MyComboBox x:Name="sizeBox"  Grid.Column="0"   DropdownHeight="230" />
+                    <controls:MyComboBox x:Name="pressBox" Grid.Column="1"  DropdownHeight="230" />
+                    <controls:MyComboBox x:Name="faceBox"  Grid.Column="2"   DropdownHeight="230" />
+                    <controls:MyComboBox x:Name="schBox"   Grid.Column="3"   DropdownHeight="230" />
+                </Grid>
+
+                
+
+
+            </VerticalStackLayout>
+        </ScrollView>
+        <ActivityIndicator x:Name="loader" IsVisible="False" IsRunning="False" HorizontalOptions="Center" VerticalOptions="Center" Color="DarkGray"
+                 WidthRequest="48" HeightRequest="48" />
+    </Grid>
+    <!-- 全局样式 -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Picker样式 -->
+            <Style TargetType="Picker">
+                <Setter Property="HorizontalOptions" Value="Fill"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="TextColor" Value="#333333"/>
+                <Setter Property="TitleColor" Value="#666666"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+                <Setter Property="FontFamily" Value="Roboto-Medium"/>
+                <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            </Style>
+
+            <!-- 标签样式 -->
+            <Style TargetType="Label">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="TextColor" Value="#444444"/>
+                <Setter Property="VerticalOptions" Value="Center"/>
+                <Setter Property="HorizontalOptions" Value="Center"/>
+            </Style>
+
+
+
+            <!-- 边框样式 -->
+            <Style TargetType="Border">
+                <Setter Property="Stroke" Value="#E0E0E0"/>
+                <Setter Property="StrokeThickness" Value="0.6"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>

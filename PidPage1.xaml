@@ -1,0 +1,265 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.PidPage1"
+             Title="PID自整定计算器"
+             BackgroundColor="#f8fbff">
+
+    <!-- 清新渐变背景 -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f1fbff" Offset="0.0" />
+            <GradientStop Color="#e1f0ff" Offset="0.5" />
+            <GradientStop Color="#d8e9ff" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <!-- 标签样式 -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#2c3e50"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- 标题样式 -->
+        <Style x:Key="TitleStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="#3498db"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <!-- 输入框样式 -->
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="TextColor" Value="#34495e"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="PlaceholderColor" Value="#95a5a6"/>
+        </Style>
+
+        <!-- 选择器样式 -->
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="TextColor" Value="#34495e"/>
+            <Setter Property="HeightRequest" Value="40"/>
+        </Style>
+
+        <!-- 卡片样式 -->
+        <Style TargetType="Frame">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BackgroundColor" Value="#cff4fc"/>
+            
+            <Setter Property="BorderColor" Value="#d6eaf8"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <!-- 切换按钮样式 -->
+        <Style x:Key="ToggleButtonStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="#3498db"/>
+            <Setter Property="BackgroundColor" Value="#e1f0ff"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- 激活按钮样式 -->
+        <Style x:Key="ActiveToggleButtonStyle" TargetType="Button" BasedOn="{StaticResource ToggleButtonStyle}">
+            <Setter Property="BackgroundColor" Value="#3498db"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+
+        <!-- 主按钮样式 -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="BackgroundColor" Value="#3498db"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="48"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView Padding="0,5">
+        <VerticalStackLayout Padding="15" Spacing="5">
+            <!-- 标题区域 -->
+            <Label Text="PID 参数自整定计算"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#3498db"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,5"/>
+
+            <!-- 参数卡片 (合并过程和模型参数) -->
+            <Frame>
+                <VerticalStackLayout Spacing="5">
+                    <!-- 切换按钮 -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="ProcessParamButton" Text="过程参数"
+                                Style="{StaticResource ActiveToggleButtonStyle}" 
+                                Clicked="OnToggleButtonClicked"/>
+                        <Button x:Name="ModelParamButton" Text="模型参数"
+                                Style="{StaticResource ToggleButtonStyle}"  Grid.Column="1"
+                                Clicked="OnToggleButtonClicked"/>
+                    </Grid>
+
+                    <!-- 过程参数部分 -->
+                    <VerticalStackLayout x:Name="ProcessParamSection" IsVisible="True" Spacing="10">
+                        <Label Text="过程参数设置" Style="{StaticResource TitleStyle}"/>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="40,40,40,40" 
+                              ColumnSpacing="12" RowSpacing="8">
+                            <!-- L 参数 -->
+                            <Label Text="延迟时间 L (秒):"
+                                   Grid.Row="0" Grid.Column="0"
+                                   VerticalOptions="Center"/>
+                            <Frame Grid.Row="0" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Entry x:Name="LEntry" 
+                                   Text="2.5" 
+                                   Keyboard="Numeric"
+                                   Grid.Row="0" Grid.Column="1"/>
+                            </Frame>
+                            <!-- T 参数 -->
+                            <Label Text="时间常数 T (秒):"
+                                   Grid.Row="1" Grid.Column="0"
+                                   VerticalOptions="Center"/>
+                            <Frame Grid.Row="1" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Entry x:Name="TEntry" 
+                                   Text="8.0"  
+                                   Keyboard="Numeric"
+                                   Grid.Row="1" Grid.Column="1"/>
+                            </Frame>
+                            <!-- K 参数 -->
+                            <Label Text="过程增益 K:"
+                                   Grid.Row="2" Grid.Column="0"
+                                   VerticalOptions="Center"/>
+                                <Frame Grid.Row="2" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Entry x:Name="KEntry" 
+                                   Text="1.0" 
+                                   Keyboard="Numeric"
+                                   Grid.Row="2" Grid.Column="1"/>
+                            </Frame>
+                            <!-- Lambda 输入 -->
+                            <Label Text="λ 参数 (仅IMC方法):" 
+                                   Grid.Row="3" Grid.Column="0"
+                                   VerticalOptions="Center"/>
+                                    <Frame Grid.Row="3" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Entry x:Name="LambdaEntry" 
+                                   Text="2.0" 
+                                   Keyboard="Numeric"
+                                   Grid.Row="3" Grid.Column="1"/>
+                            </Frame>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- 模型参数部分 -->
+                    <VerticalStackLayout x:Name="ModelParamSection" IsVisible="False" Spacing="10">
+                        <Label Text="模型参数设置" Style="{StaticResource TitleStyle}"/>
+
+                        <Grid RowDefinitions="40,40,40,40" ColumnDefinitions="*,*" 
+                              ColumnSpacing="12" RowSpacing="8">
+                            <Label Text="控制变量:" 
+                                   Grid.Column="0" Grid.Row="0"
+                                   VerticalOptions="Center"/>
+                            <Frame Grid.Row="0" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Picker x:Name="ModelPicker" Grid.Column="1" Grid.Row="0"/>
+                            </Frame>
+                            <Label Text="控制器类型:" 
+                                   Grid.Column="0" Grid.Row="1"
+                                   VerticalOptions="Center"/>
+                                <Frame Grid.Row="1" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Picker x:Name="PidtypePicker" Grid.Column="1" Grid.Row="1"/>
+                            </Frame>
+
+                            <Label Text="整定方法:" 
+                                   Grid.Column="0" Grid.Row="2"
+                                   VerticalOptions="Center"/>
+                                    <Frame Grid.Row="2" Grid.Column="1"  Background="White"  CornerRadius="5" >
+                            <Picker x:Name="TuningPicker" Grid.Column="1" Grid.Row="2"/>
+                            </Frame>
+                            <Label Text="自动推荐:" 
+                                   Grid.Column="0" Grid.Row="3"
+                                   VerticalOptions="Center"/>
+                            <CheckBox IsChecked="False" 
+                                      x:Name="IsAuto"
+                                      Grid.Column="1" Grid.Row="3"
+                                      HorizontalOptions="Start"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 推荐说明 -->
+            <Frame  Margin="0">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="推荐配置" Style="{StaticResource TitleStyle}"/>
+                    <Label x:Name="RecommendationText"   
+                           FontSize="12" 
+                           TextColor="#34495e"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 整定按钮 -->
+            <Button Text="开始整定计算" Margin="0,5"
+                    Clicked="OnAutoTuneClicked"
+                    Style="{StaticResource PrimaryButtonStyle}"/>
+
+            <!-- 结果展示卡片 -->
+            <Frame IsVisible="{Binding ShowResults}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="整定结果" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#3498db"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,5"/>
+
+                    <!-- 参数结果网格 -->
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" 
+                          ColumnSpacing="15" RowSpacing="10">
+                        <!-- 第一行：标题 -->
+                        <Label Text="比例增益" 
+                               FontAttributes="Bold"
+                               Grid.Row="0" Grid.Column="0"
+                               HorizontalOptions="Center"/>
+                        <Label Text="积分时间" 
+                               FontAttributes="Bold"
+                               Grid.Row="0" Grid.Column="1"
+                               HorizontalOptions="Center"/>
+                        <Label Text="微分时间" 
+                               FontAttributes="Bold"
+                               Grid.Row="0" Grid.Column="2"
+                               HorizontalOptions="Center"/>
+
+                        <!-- 第二行：值 -->
+                        <Label x:Name="KpResult" 
+                               Text="-" 
+                               FontSize="16"
+                               TextColor="#3498db"
+                               Grid.Row="1" Grid.Column="0"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="TiResult" 
+                               Text="-" 
+                               FontSize="16"
+                               TextColor="#3498db"
+                               Grid.Row="1" Grid.Column="1"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="TdResult" 
+                               Text="-" 
+                               FontSize="16"
+                               TextColor="#3498db"
+                               Grid.Row="1" Grid.Column="2"
+                               HorizontalOptions="Center"/>
+                    </Grid>
+
+                    
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

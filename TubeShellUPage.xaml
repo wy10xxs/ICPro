@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp2.page.TubeShellUPage"
+             Title="管壳式换热器 U 值计算"
+             BackgroundColor="#FFFDE7">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- 输入参数面板 -->
+            <Frame BackgroundColor="#F1F8E9"
+                   CornerRadius="12"
+                   Padding="15"
+                   Margin="0,0,0,10"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="输入参数（单位已标注）"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="Black"/>
+
+                    <Label Text="管内侧换热系数 hᵢ (W/m²·K)" />
+                    <Entry x:Name="HiEntry" Keyboard="Numeric" Text="1200"/>
+
+                    <Label Text="管内污垢热阻 Rfᵢ (m²·K/W)" />
+                    <Entry x:Name="RfiEntry" Keyboard="Numeric" Text="0.0002"/>
+
+                    <!-- 新增管径输入 -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                      
+
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="管内径 dᵢ (m)" />
+                            <Entry x:Name="DiEntry" Keyboard="Numeric" Text="0.015"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="管外径 dₒ (m)" />
+                            <Entry x:Name="DoEntry" Keyboard="Numeric" Text="0.019"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="管壁导热系数 k (W/m·K)" />
+                    <Entry x:Name="KEntry" Keyboard="Numeric" Text="45"/>
+
+                    <Label Text="管外污垢热阻 Rfₒ (m²·K/W)" />
+                    <Entry x:Name="RfoEntry" Keyboard="Numeric" Text="0.0002"/>
+
+                    <Label Text="管外侧换热系数 hₒ (W/m²·K)" />
+                    <Entry x:Name="HoEntry" Keyboard="Numeric" Text="650"/>
+
+                    <Button Text="计算总传热系数 Uₒ"
+                            Clicked="OnCalculateUClicked"
+                            BackgroundColor="#43A047"
+                            TextColor="White"
+                            FontSize="16"
+                            HeightRequest="50"
+                            CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 结果区域 -->
+            <Frame Padding="15"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   HasShadow="True">
+                <Label x:Name="ResultLabel"
+                       FontSize="14"
+                       TextColor="DimGray"/>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
